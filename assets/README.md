@@ -39,9 +39,10 @@ The generator uses only the Python standard library:
 ```sh
 python assets/generate_pixel_assets.py
 python assets/build_audio_distribution.py
+python assets/validate_assets.py
 ```
 
-The second command requires `ffmpeg` with `libvorbis`; it writes OGG/Vorbis files and adds their paths and source relationships to the manifest. WAV files remain the editable masters.
+The second command requires `ffmpeg` with `libvorbis`; it writes OGG/Vorbis files and adds their paths and source relationships to the manifest. The QC command requires `ffprobe` (included with standard FFmpeg builds). WAV files remain the editable masters.
 
 ## Integration notes
 
