@@ -1,0 +1,756 @@
+#!/usr/bin/env python3
+"""Generate original, dependency-free pixel-art starter assets for Board Companion."""
+
+from __future__ import annotations
+
+import json
+import math
+import random
+import struct
+import wave
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+COMMON = ROOT / "common"
+GAMES_DIR = ROOT / "games"
+AUDIO = ROOT / "audio"
+
+INK = (11, 13, 18, 255)
+SLATE = (20, 24, 33, 255)
+PANEL = (28, 34, 48, 255)
+BORDER = (42, 50, 68, 255)
+GOLD = (212, 168, 83, 255)
+GOLD_DARK = (142, 111, 50, 255)
+TEAL = (45, 212, 191, 255)
+RED = (225, 29, 72, 255)
+SKY = (56, 189, 248, 255)
+AMBER = (245, 158, 11, 255)
+IVORY = (243, 244, 246, 255)
+SILVER = (156, 163, 175, 255)
+
+
+class PixelCanvas:
+    def __init__(self, width: int, height: int, color=(0, 0, 0, 0)):
+        self.width = width
+        self.height = height
+        self.pixels = bytearray(color * (width * height))
+
+    def put(self, x, y, color):
+        x, y = int(x), int(y)
+        if 0 <= x < self.width and 0 <= y < self.height:
+            i = (y * self.width + x) * 4
+            self.pixels[i:i + 4] = bytes(color)
+
+    def rect(self, x, y, w, h, color):
+        x, y, w, h = int(x), int(y), int(w), int(h)
+        if len(color) != 4:
+            raise ValueError(f"Expected RGBA color, got {color!r}")
+        for py in range(max(0, y), min(self.height, y + h)):
+            start = (py * self.width + max(0, x)) * 4
+            end = (py * self.width + min(self.width, x + w)) * 4
+            if end > start:
+                self.pixels[start:end] = bytes(color) * ((end - start) // 4)
+        if len(self.pixels) != self.width * self.height * 4:
+            raise AssertionError("Rectangle drawing changed the canvas buffer size")
+
+    def outline(self, x, y, w, h, color, thickness=1):
+        self.rect(x, y, w, thickness, color)
+        self.rect(x, y + h - thickness, w, thickness, color)
+        self.rect(x, y, thickness, h, color)
+        self.rect(x + w - thickness, y, thickness, h, color)
+
+    def line(self, x0, y0, x1, y1, color, thickness=1):
+        x0, y0, x1, y1 = map(int, (x0, y0, x1, y1))
+        dx, dy = abs(x1 - x0), -abs(y1 - y0)
+        sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+        err = dx + dy
+        while True:
+            self.rect(x0 - thickness // 2, y0 - thickness // 2,
+                      thickness, thickness, color)
+            if x0 == x1 and y0 == y1:
+                break
+            twice = 2 * err
+            if twice >= dy:
+                err += dy
+                x0 += sx
+            if twice <= dx:
+                err += dx
+                y0 += sy
+
+    def ellipse(self, x, y, w, h, color):
+        cx, cy = x + (w - 1) / 2, y + (h - 1) / 2
+        rx, ry = max(w / 2, 0.5), max(h / 2, 0.5)
+        for py in range(int(y), int(y + h)):
+            for px in range(int(x), int(x + w)):
+                if ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 <= 1:
+                    self.put(px, py, color)
+
+    def blit(self, other, x, y, scale=1):
+        for sy in range(other.height):
+            for sx in range(other.width):
+                i = (sy * other.width + sx) * 4
+                color = tuple(other.pixels[i:i + 4])
+                if color[3]:
+                    self.rect(x + sx * scale, y + sy * scale, scale, scale, color)
+
+    def resize_nearest(self, scale):
+        out = PixelCanvas(self.width * scale, self.height * scale)
+        for y in range(self.height):
+            for x in range(self.width):
+                i = (y * self.width + x) * 4
+                out.rect(x * scale, y * scale, scale, scale,
+                         tuple(self.pixels[i:i + 4]))
+        return out
+
+    def resize_to(self, width, height):
+        out = PixelCanvas(width, height)
+        for y in range(height):
+            source_y = y * self.height // height
+            for x in range(width):
+                source_x = x * self.width // width
+                i = (source_y * self.width + source_x) * 4
+                out.put(x, y, tuple(self.pixels[i:i + 4]))
+        return out
+
+    def save_png(self, path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw = bytearray()
+        stride = self.width * 4
+        for y in range(self.height):
+            raw.append(0)
+            raw.extend(self.pixels[y * stride:(y + 1) * stride])
+
+        def chunk(kind, data):
+            return (struct.pack(">I", len(data)) + kind + data +
+                    struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF))
+
+        data = (b"\x89PNG\r\n\x1a\n" +
+                chunk(b"IHDR", struct.pack(">2I5B", self.width, self.height,
+                                            8, 6, 0, 0, 0)) +
+                chunk(b"IDAT", zlib.compress(bytes(raw), 9)) +
+                chunk(b"IEND", b""))
+        path.write_bytes(data)
+
+
+GAMES = [
+    ("boom", "BOOM", "Arcade Party", (17, 26, 48), (241, 68, 44), (255, 190, 64), "bomb"),
+    ("ticket-to-ride", "TICKET TO RIDE", "Retro Railway Adventure", (22, 38, 48), (62, 183, 197), (235, 174, 76), "train"),
+    ("coup", "COUP", "Royal Political Intrigue", (40, 20, 30), (203, 54, 68), (232, 190, 92), "crown"),
+    ("santorini", "SANTORINI", "Greek Mythology", (15, 43, 62), (46, 155, 215), (243, 241, 220), "island"),
+    ("impostor", "IMPOSTOR", "Sci-Fi Social Deduction", (14, 25, 45), (67, 196, 199), (237, 86, 93), "astronaut"),
+    ("the-chameleon", "THE CHAMELEON", "Mystery Detective", (23, 35, 40), (87, 190, 129), (232, 196, 102), "chameleon"),
+    ("codenames", "CODENAMES", "Secret Agent", (19, 28, 42), (76, 158, 205), (210, 77, 89), "spy"),
+    ("decrypto", "DECRYPTO", "Cryptography", (13, 28, 43), (50, 210, 197), (151, 129, 238), "cipher"),
+    ("coop", "COOP", "Cooperative Mission", (17, 29, 44), (55, 171, 183), (228, 182, 82), "vault"),
+    ("twenty-faces", "TWENTY FACES", "Character Guessing Mystery", (34, 30, 48), (185, 112, 193), (243, 184, 91), "faces"),
+    ("bunker", "BUNKER", "Post-Apocalyptic Survival", (34, 39, 39), (185, 136, 73), (224, 76, 70), "bunker"),
+    ("stop-jory", "STOP JORY", "Spy Investigation", (22, 28, 42), (70, 126, 181), (223, 177, 82), "magnifier"),
+    ("werewolf", "WEREWOLF", "Dark Fantasy Village", (22, 23, 42), (133, 125, 196), (211, 205, 161), "wolf"),
+    ("avalon", "AVALON", "Medieval Arthurian Fantasy", (20, 34, 48), (75, 145, 174), (222, 188, 107), "sword"),
+    ("secret-hitler", "SECRET HITLER", "Historical Political Mystery", (35, 28, 33), (165, 69, 83), (207, 165, 88), "parliament"),
+    ("ok-bridge", "OK BRIDGE", "Arcade Team Challenge", (16, 33, 49), (54, 174, 210), (236, 119, 68), "bridge"),
+    ("bartender", "BARTENDER", "Retro Pixel Tavern", (39, 24, 38), (212, 69, 140), (241, 174, 71), "cocktail"),
+]
+
+
+def draw_symbol(c, key, accent, second, light):
+    outline, shadow = INK, (8, 11, 17, 255)
+    if key == "bomb":
+        c.ellipse(17, 19, 31, 31, outline)
+        c.ellipse(19, 21, 27, 27, (36, 48, 65, 255))
+        c.rect(23, 17, 9, 5, GOLD_DARK)
+        c.line(27, 17, 32, 10, GOLD, 3)
+        c.rect(31, 7, 4, 3, (255, 224, 121, 255))
+        c.rect(13, 20, 3, 5, accent)
+        c.rect(48, 35, 4, 4, second)
+        c.rect(14, 43, 4, 4, GOLD)
+        c.rect(39, 14, 3, 3, light)
+    elif key == "train":
+        c.rect(13, 24, 36, 19, outline)
+        c.rect(18, 17, 18, 15, accent)
+        c.rect(20, 20, 7, 6, light)
+        c.rect(30, 20, 4, 6, light)
+        c.rect(34, 28, 12, 12, second)
+        c.rect(10, 39, 42, 6, GOLD_DARK)
+        for x in (18, 37):
+            c.ellipse(x, 39, 10, 10, outline)
+            c.ellipse(x + 3, 42, 4, 4, SILVER)
+        c.rect(22, 10, 6, 8, BORDER)
+        c.rect(24, 7, 3, 3, SILVER)
+    elif key == "crown":
+        c.rect(15, 32, 35, 15, outline)
+        c.rect(18, 35, 29, 8, accent)
+        c.line(17, 34, 19, 16, GOLD, 4)
+        c.line(19, 16, 31, 29, GOLD, 4)
+        c.line(31, 29, 43, 14, GOLD, 4)
+        c.line(43, 14, 48, 34, GOLD, 4)
+        c.rect(20, 29, 25, 5, GOLD)
+        for x in (18, 30, 43):
+            c.rect(x, 13 if x != 30 else 27, 4, 4, light)
+        c.rect(25, 37, 5, 5, second)
+        c.rect(36, 37, 5, 5, second)
+    elif key == "island":
+        c.rect(14, 41, 38, 8, (69, 125, 105, 255))
+        c.rect(17, 30, 15, 13, light)
+        c.rect(35, 25, 15, 18, light)
+        c.rect(20, 26, 9, 5, accent)
+        c.rect(38, 21, 9, 5, accent)
+        c.ellipse(21, 23, 8, 8, accent)
+        c.ellipse(39, 18, 8, 8, accent)
+        c.rect(23, 34, 4, 9, (34, 75, 98, 255))
+        c.rect(41, 31, 4, 12, (34, 75, 98, 255))
+        c.rect(5, 48, 54, 3, (56, 143, 180, 255))
+        c.rect(8, 53, 18, 2, (56, 143, 180, 255))
+    elif key == "astronaut":
+        c.ellipse(17, 9, 31, 31, outline)
+        c.ellipse(20, 12, 25, 25, light)
+        c.rect(23, 17, 19, 13, (27, 54, 78, 255))
+        c.rect(25, 19, 14, 3, accent)
+        c.rect(18, 34, 29, 17, outline)
+        c.rect(22, 34, 21, 13, light)
+        c.rect(26, 38, 13, 7, second)
+        c.rect(14, 38, 7, 12, accent)
+        c.rect(44, 38, 7, 12, accent)
+        c.rect(23, 49, 7, 8, light)
+        c.rect(35, 49, 7, 8, light)
+        c.rect(48, 11, 3, 3, SKY)
+        c.rect(12, 17, 3, 3, GOLD)
+    elif key == "chameleon":
+        c.ellipse(14, 22, 34, 21, outline)
+        c.ellipse(18, 25, 27, 13, accent)
+        c.ellipse(35, 20, 17, 15, outline)
+        c.ellipse(38, 23, 11, 9, second)
+        c.rect(44, 25, 3, 3, INK)
+        c.line(18, 36, 12, 47, accent, 4)
+        c.line(37, 37, 44, 47, accent, 4)
+        c.line(16, 31, 7, 29, light, 2)
+        c.line(17, 40, 23, 49, outline, 3)
+        c.line(40, 38, 35, 49, outline, 3)
+        c.ellipse(7, 39, 15, 15, accent)
+        c.ellipse(11, 43, 7, 7, (23, 35, 40, 255))
+        c.rect(43, 30, 11, 2, RED)
+    elif key == "spy":
+        c.rect(20, 14, 25, 7, outline)
+        c.rect(16, 20, 33, 5, accent)
+        c.rect(22, 24, 20, 11, (32, 48, 67, 255))
+        c.rect(25, 27, 5, 3, light)
+        c.rect(35, 27, 5, 3, light)
+        c.rect(20, 34, 25, 19, outline)
+        c.rect(24, 36, 17, 14, (40, 61, 80, 255))
+        c.rect(29, 36, 7, 13, second)
+        c.rect(10, 17, 4, 4, GOLD)
+        c.rect(49, 14, 4, 4, accent)
+    elif key == "cipher":
+        c.rect(11, 13, 42, 39, outline)
+        c.rect(15, 17, 34, 30, (21, 44, 59, 255))
+        c.rect(20, 21, 21, 3, accent)
+        for y, widths in ((28, (4, 8, 4, 7)), (34, (7, 4, 9, 3)), (40, (3, 9, 5, 6))):
+            x = 19
+            for i, width in enumerate(widths):
+                c.rect(x, y, width, 3, second if i % 2 else light)
+                x += width + 2
+        c.rect(23, 52, 18, 4, GOLD_DARK)
+        c.rect(28, 56, 8, 3, accent)
+    elif key == "vault":
+        c.rect(11, 12, 42, 42, outline)
+        c.rect(15, 16, 34, 34, (31, 50, 65, 255))
+        c.ellipse(19, 20, 26, 26, accent)
+        c.ellipse(23, 24, 18, 18, (28, 47, 62, 255))
+        c.rect(30, 25, 4, 15, GOLD)
+        c.rect(25, 30, 14, 4, GOLD)
+        c.rect(17, 18, 4, 4, light)
+        c.rect(45, 44, 4, 4, second)
+    elif key == "faces":
+        for x, color, hair in ((10, (227, 181, 133, 255), second),
+                               (24, (188, 132, 98, 255), accent),
+                               (38, (227, 192, 154, 255), GOLD_DARK)):
+            c.rect(x, 12, 15, 42, outline)
+            c.rect(x + 2, 14, 11, 38, (238, 230, 211, 255))
+            c.rect(x + 3, 19, 9, 10, hair)
+            c.ellipse(x + 4, 22, 7, 10, color)
+            c.rect(x + 5, 27, 2, 2, INK)
+            c.rect(x + 9, 27, 2, 2, INK)
+            c.rect(x + 6, 33, 4, 2, RED)
+            c.rect(x + 3, 39, 9, 9, color)
+    elif key == "bunker":
+        c.rect(10, 10, 44, 45, outline)
+        c.rect(14, 14, 36, 37, (77, 83, 75, 255))
+        c.rect(21, 21, 22, 30, (28, 35, 36, 255))
+        c.rect(25, 25, 14, 26, (44, 51, 49, 255))
+        for x in (16, 44):
+            c.rect(x, 19, 4, 4, GOLD_DARK)
+            c.rect(x, 42, 4, 4, GOLD_DARK)
+        for x in range(23, 39, 6):
+            c.rect(x, 16, 3, 3, second)
+        c.rect(25, 47, 15, 4, accent)
+    elif key == "magnifier":
+        c.rect(17, 15, 26, 7, outline)
+        c.rect(13, 21, 34, 5, accent)
+        c.rect(23, 26, 16, 10, (34, 49, 67, 255))
+        c.ellipse(9, 28, 27, 27, outline)
+        c.ellipse(13, 32, 19, 19, SKY)
+        c.rect(17, 34, 8, 3, (182, 226, 238, 255))
+        c.line(34, 50, 48, 61, GOLD_DARK, 7)
+        c.line(34, 49, 47, 60, GOLD, 3)
+        c.rect(29, 33, 3, 3, light)
+    elif key == "wolf":
+        c.ellipse(31, 6, 27, 27, light)
+        c.ellipse(38, 10, 17, 18, (175, 177, 180, 255))
+        c.rect(17, 29, 29, 19, outline)
+        c.rect(22, 27, 22, 16, (99, 102, 119, 255))
+        c.rect(18, 25, 7, 13, (99, 102, 119, 255))
+        c.rect(40, 25, 7, 13, (99, 102, 119, 255))
+        c.rect(26, 33, 4, 3, RED)
+        c.rect(36, 33, 4, 3, RED)
+        c.rect(26, 46, 5, 10, outline)
+        c.rect(38, 46, 5, 10, outline)
+        c.rect(10, 12, 3, 3, SKY)
+        c.rect(20, 7, 3, 3, GOLD)
+    elif key == "sword":
+        c.line(31, 8, 31, 44, light, 7)
+        c.line(31, 10, 31, 41, SILVER, 3)
+        c.rect(22, 39, 20, 5, GOLD)
+        c.rect(28, 43, 7, 13, GOLD_DARK)
+        c.rect(25, 54, 13, 5, (126, 76, 52, 255))
+        c.rect(29, 5, 5, 5, SKY)
+        c.rect(12, 24, 7, 4, accent)
+        c.rect(45, 17, 5, 4, second)
+    elif key == "parliament":
+        c.rect(11, 18, 42, 34, outline)
+        c.rect(15, 22, 34, 26, (62, 48, 49, 255))
+        c.rect(17, 17, 30, 5, GOLD_DARK)
+        for x in (19, 27, 35, 43):
+            c.rect(x, 25, 4, 16, light)
+            c.rect(x - 1, 23, 6, 3, GOLD)
+        c.rect(21, 42, 23, 5, second)
+        c.rect(24, 30, 5, 7, accent)
+        c.rect(34, 30, 5, 7, (65, 108, 139, 255))
+    elif key == "bridge":
+        c.rect(8, 41, 48, 7, outline)
+        for i in range(6):
+            c.rect(10 + i * 7, 36 - (2 if 1 < i < 4 else 0), 7, 8, accent)
+        c.rect(8, 47, 48, 4, GOLD_DARK)
+        c.rect(12, 19, 5, 17, second)
+        c.rect(47, 15, 5, 21, SKY)
+        c.rect(17, 19, 12, 7, RED)
+        c.rect(33, 16, 14, 7, TEAL)
+        c.rect(19, 27, 4, 4, light)
+        c.rect(38, 24, 4, 4, light)
+    elif key == "cocktail":
+        c.rect(16, 14, 32, 4, outline)
+        c.line(18, 18, 30, 35, light, 3)
+        c.line(46, 18, 34, 35, light, 3)
+        c.rect(29, 35, 6, 13, GOLD_DARK)
+        c.rect(22, 48, 20, 4, GOLD)
+        c.rect(19, 22, 26, 7, accent)
+        c.rect(24, 23, 4, 4, (255, 173, 194, 255))
+        c.rect(36, 20, 4, 4, TEAL)
+        c.line(37, 20, 45, 11, TEAL, 3)
+        c.rect(13, 16, 4, 4, GOLD)
+        c.rect(49, 23, 3, 3, light)
+    c.rect(8, 57, 48, 2, shadow)
+
+
+def make_icon(game):
+    slug, _, _, bg, accent, second, symbol = game
+    c = PixelCanvas(64, 64)
+    c.rect(9, 6, 46, 52, BORDER)
+    c.rect(11, 8, 42, 48, INK)
+    c.rect(13, 10, 38, 44, bg + (255,))
+    c.rect(13, 10, 38, 3, second + (255,))
+    c.rect(9, 20, 3, 24, accent + (255,))
+    c.rect(52, 20, 3, 24, accent + (255,))
+    c.rect(13, 53, 38, 3, GOLD_DARK)
+    draw_symbol(c, symbol, accent + (255,), second + (255,), IVORY)
+    return c.resize_nearest(2)
+
+
+def make_cover(game, icon):
+    slug, _, _, base_bg, accent, second, symbol = game
+    c = PixelCanvas(128, 72)
+    top = tuple(base_bg) + (255,)
+    mid = tuple(min(255, v + 9) for v in base_bg) + (255,)
+    for y in range(72):
+        color = top if y < 35 else mid
+        c.rect(0, y, 128, 1, color)
+    rng = random.Random(slug)
+    for _ in range(40):
+        x, y = rng.randrange(3, 126), rng.randrange(3, 50)
+        if rng.randrange(3) == 0:
+            c.rect(x, y, 1, 1, second + (255,))
+    # Distinct environmental silhouettes tie each cover to its game theme.
+    if symbol in ("train", "bridge"):
+        for x, h in ((4, 15), (16, 21), (29, 12), (43, 19)):
+            c.rect(x, 44 - h, 5, h, BORDER)
+        c.line(0, 59, 128, 59, second + (255,), 2)
+        c.line(0, 65, 128, 65, GOLD_DARK, 2)
+        for x in range(4, 128, 16):
+            c.line(x, 58, x - 5, 67, GOLD_DARK, 1)
+    elif symbol in ("crown", "sword", "parliament"):
+        for x in (5, 21, 39):
+            c.rect(x, 20, 7, 36, BORDER)
+            c.rect(x - 2, 17, 11, 4, second + (255,))
+            c.rect(x - 2, 54, 11, 3, GOLD_DARK)
+        c.rect(0, 60, 128, 12, INK)
+    elif symbol == "island":
+        c.rect(0, 52, 128, 20, (27, 103, 140, 255))
+        c.rect(0, 56, 128, 2, (56, 143, 180, 255))
+        c.rect(4, 46, 48, 9, (66, 131, 109, 255))
+        for x, y, w in ((11, 39, 14), (30, 33, 15), (46, 40, 12)):
+            c.rect(x, y, w, 14, IVORY)
+            c.rect(x + 3, y - 4, w - 6, 5, accent + (255,))
+    elif symbol in ("astronaut", "cipher", "vault"):
+        for x, y, w, h in ((5, 19, 24, 25), (34, 11, 20, 35), (4, 48, 57, 5)):
+            c.rect(x, y, w, h, BORDER)
+            c.outline(x, y, w, h, accent + (255,))
+        for x in (10, 16, 40):
+            c.rect(x, 25, 4, 3, second + (255,))
+            c.rect(x, 33, 10, 2, TEAL)
+    elif symbol in ("spy", "chameleon", "magnifier", "faces"):
+        c.rect(4, 15, 50, 34, (28, 39, 53, 255))
+        c.outline(4, 15, 50, 34, GOLD_DARK)
+        for x, y in ((10, 21), (23, 31), (39, 19), (45, 38)):
+            c.rect(x, y, 5, 4, accent + (255,))
+        c.line(12, 24, 41, 39, second + (255,), 1)
+        c.line(27, 33, 42, 21, second + (255,), 1)
+        if symbol == "faces":
+            for x in (8, 22, 36):
+                c.rect(x, 18, 8, 16, IVORY)
+                c.rect(x + 2, 21, 4, 4, accent + (255,))
+    elif symbol in ("wolf", "bunker"):
+        c.rect(0, 54, 128, 18, (24, 31, 38, 255))
+        for x, h in ((3, 17), (15, 27), (32, 20), (49, 30)):
+            c.rect(x, 54 - h, 4, h, (31, 42, 51, 255))
+        if symbol == "wolf":
+            c.ellipse(23, 8, 26, 26, second + (255,))
+            c.ellipse(28, 13, 16, 16, (184, 183, 170, 255))
+        else:
+            for x in range(5, 54, 8):
+                c.rect(x, 48, 4, 6, accent + (255,))
+    elif symbol == "cocktail":
+        c.rect(0, 48, 128, 24, (42, 26, 40, 255))
+        for x, h in ((5, 30), (20, 38), (40, 26)):
+            c.rect(x, 49 - h, 7, h, BORDER)
+            c.rect(x + 2, 52 - h, 3, 4, accent + (255,))
+        c.rect(0, 47, 128, 3, GOLD_DARK)
+        for x in (12, 34, 53):
+            c.rect(x, 40, 2, 7, second + (255,))
+    elif symbol == "bomb":
+        c.rect(5, 49, 52, 5, (41, 54, 74, 255))
+        for x, y in ((9, 20), (19, 12), (44, 17), (51, 31)):
+            c.rect(x, y, 3, 3, GOLD)
+        c.rect(3, 45, 56, 2, accent + (255,))
+    c.rect(0, 68, 128, 4, INK)
+    c.rect(0, 68, 128, 1, GOLD_DARK)
+    # Leave an open, text-free area on the left for the app's rendered title.
+    c.blit(icon.resize_to(42, 42), 78, 12, 1)
+    c.outline(1, 1, 126, 70, BORDER, 1)
+    c.rect(6, 63, 45, 2, accent + (255,))
+    return c.resize_nearest(4)
+
+
+def make_ui_kit():
+    c = PixelCanvas(192, 96, SLATE)
+    # Three button states, a panel sample, a card frame, and a status badge.
+    for y, color in ((7, GOLD), (27, TEAL), (47, RED)):
+        c.rect(5, y + 2, 82, 14, INK)
+        c.rect(5, y, 82, 14, BORDER)
+        c.rect(7, y + 2, 78, 10, color)
+        c.rect(11, y + 4, 70, 2, tuple(min(255, v + 35) for v in color[:3]) + (255,))
+        c.rect(7, y + 11, 78, 3, tuple(max(0, v - 50) for v in color[:3]) + (255,))
+    c.rect(98, 7, 86, 52, INK)
+    c.rect(100, 9, 82, 48, PANEL)
+    c.outline(100, 9, 82, 48, GOLD_DARK, 2)
+    c.rect(106, 16, 70, 3, BORDER)
+    c.rect(106, 24, 52, 3, BORDER)
+    c.rect(106, 32, 62, 3, BORDER)
+    c.rect(106, 46, 31, 5, TEAL)
+    c.rect(5, 70, 48, 20, INK)
+    c.rect(7, 72, 44, 16, PANEL)
+    c.outline(7, 72, 44, 16, GOLD, 2)
+    c.rect(62, 71, 20, 18, INK)
+    c.rect(65, 73, 14, 14, GOLD)
+    c.rect(69, 77, 6, 6, PANEL)
+    c.ellipse(100, 69, 19, 19, INK)
+    c.ellipse(103, 72, 13, 13, AMBER)
+    c.ellipse(106, 75, 7, 7, PANEL)
+    c.rect(124, 72, 60, 15, INK)
+    c.rect(126, 74, 56, 11, BORDER)
+    c.rect(128, 76, 52, 7, RED)
+    return c.resize_nearest(2)
+
+
+def make_timer():
+    c = PixelCanvas(32, 32)
+    c.ellipse(4, 4, 24, 24, BORDER)
+    c.ellipse(6, 6, 20, 20, GOLD)
+    c.ellipse(9, 9, 14, 14, PANEL)
+    c.rect(14, 2, 4, 4, GOLD_DARK)
+    c.rect(13, 14, 3, 7, IVORY)
+    c.rect(15, 18, 7, 3, IVORY)
+    return c.resize_nearest(2)
+
+
+def make_loading_background():
+    c = PixelCanvas(160, 90)
+    for y in range(90):
+        color = (11, 13, 18, 255) if y < 45 else (20, 24, 33, 255)
+        c.rect(0, y, 160, 1, color)
+    for x, y in ((14, 15), (38, 28), (122, 18), (145, 42), (73, 12), (97, 34)):
+        c.rect(x, y, 2, 2, GOLD)
+    c.rect(37, 66, 86, 3, BORDER)
+    c.rect(43, 61, 74, 3, GOLD_DARK)
+    c.rect(50, 54, 60, 3, GOLD)
+    c.rect(58, 46, 44, 3, GOLD_DARK)
+    c.rect(67, 37, 26, 3, GOLD)
+    c.rect(78, 28, 5, 7, TEAL)
+    c.rect(14, 79, 132, 2, BORDER)
+    return c.resize_nearest(2)
+
+
+def make_animation_sheet(kind):
+    sheet = PixelCanvas(256, 64)
+    for frame in range(4):
+        c = PixelCanvas(64, 64)
+        if kind == "timer_warning":
+            size = 22 + frame * 3
+            inset = (64 - size) // 2
+            ring_color = (245, 158, 11, 150 + frame * 35) if frame < 2 else (225, 29, 72, 220)
+            c.ellipse(inset, inset, size, size, ring_color)
+            inner = max(4, size - 6)
+            c.ellipse((64 - inner) // 2, (64 - inner) // 2, inner, inner, (0, 0, 0, 0))
+            c.ellipse(20, 20, 24, 24, PANEL)
+            c.outline(20, 20, 24, 24, GOLD, 2)
+            c.rect(30, 24, 4, 10 + (frame % 2) * 2, IVORY)
+            c.rect(32, 32, 8, 4, IVORY)
+        elif kind == "secret_reveal":
+            c.rect(15, 7, 34, 50, INK)
+            c.rect(18, 10, 28, 44, PANEL)
+            c.outline(18, 10, 28, 44, GOLD_DARK, 2)
+            reveal_width = (frame + 1) * 5
+            c.rect(32 - reveal_width // 2, 15, reveal_width, 34, (45, 212, 191, 255))
+            c.rect(27, 24, 10, 13, IVORY)
+            c.rect(29, 26, 3, 3, GOLD)
+            c.rect(33, 26, 2, 2, GOLD)
+            if frame < 3:
+                c.rect(11 + frame * 5, 13, 3, 3, IVORY)
+                c.rect(46 - frame * 4, 42, 3, 3, GOLD)
+        elif kind == "phase_transition":
+            c.rect(0, 0, 64, 64, (11, 13,  18, 255))
+            c.rect(0, 0, 64, 10, (20, 24, 33, 255))
+            c.rect(0, 52, 64, 12, (20, 24, 33, 255))
+            reveal = frame * 14
+            c.rect(32 - reveal, 12, reveal * 2, 40, (28, 34, 48, 255))
+            c.ellipse(24, 19, 16, 16, GOLD if frame == 3 else SILVER)
+            c.ellipse(30, 16, 14, 14, (11, 13, 18, 255))
+            c.rect(7, 43, 4, 9, BORDER)
+            c.rect(15, 37, 5, 15, BORDER)
+            c.rect(44, 40, 4, 12, BORDER)
+            c.rect(53, 34, 5, 18, BORDER)
+        elif kind == "victory":
+            center = 32
+            extent = 6 + frame * 5
+            c.rect(center - 3, center - 3, 6, 6, GOLD)
+            c.rect(center - extent, center - 1, extent - 4, 3, GOLD)
+            c.rect(center + 4, center - 1, extent - 4, 3, GOLD)
+            c.rect(center - 1, center - extent, 3, extent - 4, GOLD)
+            c.rect(center - 1, center + 4, 3, extent - 4, GOLD)
+            c.rect(11 + frame * 2, 13, 4, 4, IVORY)
+            c.rect(47 - frame * 2, 45, 4, 4, TEAL)
+            c.rect(15, 43 - frame, 3, 3, second_color(kind))
+        elif kind == "defeat":
+            c.rect(29, 12, 6, 40, (225, 29, 72, 80 + frame * 40))
+            c.line(31, 16, 23 + frame, 27, RED, 2)
+            c.line(23 + frame, 27, 34, 35, RED, 2)
+            c.line(34, 35, 27 - frame, 48, RED, 2)
+            c.rect(10 + frame * 3, 20 + frame, 3, 3, (225, 29, 72, 190))
+            c.rect(49 - frame * 2, 38 - frame, 3, 3, (245, 158, 11, 180))
+        sheet.blit(c, frame * 64, 0)
+    return sheet
+
+
+def second_color(kind):
+    return TEAL if kind == "victory" else RED
+
+
+def write_wave(path, samples, rate=22050):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(rate)
+        out.writeframes(b"".join(struct.pack("<h", max(-32767, min(32767, int(s * 32767))))
+                                 for s in samples))
+
+
+def synth_notes(notes, rate=22050, volume=0.16):
+    samples = []
+    for freq, duration, kind in notes:
+        count = int(rate * duration)
+        for i in range(count):
+            t = i / rate
+            phase = (t * freq) % 1.0
+            if kind == "square":
+                value = 1.0 if phase < 0.5 else -1.0
+            elif kind == "triangle":
+                value = 1.0 - 4.0 * abs(phase - 0.5)
+            else:
+                value = math.sin(phase * math.tau)
+            fade = min(1.0, i / max(1, int(rate * 0.008)),
+                       (count - i) / max(1, int(rate * 0.025)))
+            samples.append(value * volume * fade)
+        samples.extend([0.0] * int(rate * 0.012))
+    return samples
+
+
+SFX = {
+    "ui_click": [(880, .055, "square"), (1175, .045, "square")],
+    "ui_hover": [(660, .065, "triangle")],
+    "phase_start": [(392, .12, "triangle"), (587, .16, "triangle")],
+    "timer_tick": [(880, .07, "square")],
+    "timer_warning": [(740, .12, "square"), (587, .12, "square"), (740, .12, "square")],
+    "vote_start": [(330, .13, "square"), (440, .13, "square"), (554, .18, "triangle")],
+    "vote_confirm": [(660, .07, "square"), (880, .1, "triangle")],
+    "secret_reveal": [(392, .10, "triangle"), (523, .10, "triangle"), (784, .2, "square")],
+    "success": [(523, .10, "triangle"), (659, .10, "triangle"), (784, .18, "triangle")],
+    "failure": [(392, .14, "triangle"), (311, .16, "triangle"), (233, .22, "triangle")],
+    "victory": [(523, .12, "square"), (659, .12, "square"), (784, .12, "triangle"), (1047, .35, "triangle")],
+    "defeat": [(392, .16, "triangle"), (349, .16, "triangle"), (294, .24, "triangle"), (196, .36, "triangle")],
+    "game_start": [(262, .10, "square"), (392, .10, "square"), (523, .2, "triangle")],
+    "games/boom/boom_pop": [(180, .09, "square"), (120, .16, "triangle")],
+    "games/ticket-to-ride/train_whistle": [(784, .18, "triangle"), (659, .24, "triangle")],
+    "games/coup/card_reveal": [(523, .07, "square"), (698, .11, "triangle")],
+    "games/santorini/build_place": [(220, .045, "square"), (440, .08, "triangle")],
+    "games/impostor/impostor_detect": [(660, .08, "square"), (990, .11, "square"), (1320, .14, "triangle")],
+    "games/decrypto/cipher_decrypt": [(330, .06, "square"), (494, .06, "square"), (659, .12, "triangle")],
+    "games/bunker/bunker_alarm": [(440, .12, "square"), (330, .12, "square"), (440, .12, "square")],
+    "games/werewolf/werewolf_night": [(196, .24, "triangle"), (147, .3, "triangle")],
+    "games/bartender/tavern_glass": [(1047, .045, "square"), (1318, .075, "triangle")],
+}
+
+
+def make_bgm(path, notes, rate=22050, beat=.45):
+    pattern = []
+    for note in notes:
+        pattern.extend([(note, beat * .88, "triangle")])
+    samples = synth_notes(pattern, rate, volume=.08)
+    # Fade both boundaries to avoid a click when the phrase is looped.
+    fade_n = min(int(rate * .06), len(samples) // 4)
+    for i in range(fade_n):
+        gain = i / max(1, fade_n)
+        samples[i] *= gain
+        samples[-1 - i] *= gain
+    write_wave(path, samples, rate)
+
+
+BGM = {
+    "mystery": [392, 466, 523, 466, 349, 392, 466, 392],
+    "fantasy": [392, 523, 587, 659, 587, 523, 440, 523],
+    "sci_fi": [220, 330, 440, 494, 440, 330, 262, 330],
+    "adventure": [392, 494, 587, 659, 587, 494, 440, 494],
+    "arcade_party": [523, 659, 784, 659, 587, 740, 880, 740],
+    "dark_atmosphere": [196, 233, 262, 233, 175, 196, 220, 196],
+    "victory": [523, 659, 784, 1047, 880, 784, 659, 784],
+    "defeat": [392, 349, 294, 233, 262, 233, 196, 175],
+}
+
+
+def main():
+    manifest = {
+        "style": "Dark retro pixel art; crisp nearest-neighbor scaling; original generated artwork/audio.",
+        "palette": {
+            "obsidian": "#0B0D12", "slate_night": "#141821",
+            "elevated_night": "#1C2230", "border": "#2A3244",
+            "gold_brass": "#D4A853", "gold_muted": "#8E6F32",
+            "arcane_teal": "#2DD4BF", "crimson_threat": "#E11D48",
+            "sky_accent": "#38BDF8", "amber_warn": "#F59E0B",
+            "ivory": "#F3F4F6", "silver": "#9CA3AF"
+        },
+        "games": [],
+        "common": [],
+        "animations": [],
+        "audio": []
+    }
+
+    for game in GAMES:
+        slug, title, theme, bg, accent, second, symbol = game
+        icon = make_icon(game)
+        cover = make_cover(game, icon)
+        icon_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_icon.png"
+        cover_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_cover.png"
+        icon.save_png(icon_path)
+        cover.save_png(cover_path)
+        manifest["games"].append({
+            "id": slug, "title": title, "theme": theme,
+            "assets": [
+                {"name": icon_path.name, "path": str(icon_path.relative_to(ROOT)),
+                 "function": f"Transparent pixel-art game icon for {title}.",
+                 "dimensions": "128x128", "format": "PNG"},
+                {"name": cover_path.name, "path": str(cover_path.relative_to(ROOT)),
+                 "function": f"Title-free landscape cover for {title}; reserve left-side negative space for app-rendered title.",
+                 "dimensions": "512x288", "format": "PNG"}
+            ]
+        })
+
+    shared = [
+        (COMMON / "ui" / "ui_kit.png", make_ui_kit(), "Pixel button states, panel, card frame, and status badge atlas."),
+        (COMMON / "icons" / "timer.png", make_timer(), "Pixel timer icon for countdown UI."),
+        (COMMON / "backgrounds" / "loading_background.png", make_loading_background(), "Reusable dark pixel-art loading background.")
+    ]
+    for path, image, purpose in shared:
+        image.save_png(path)
+        manifest["common"].append({
+            "name": path.name, "path": str(path.relative_to(ROOT)),
+            "function": purpose, "dimensions": f"{image.width}x{image.height}", "format": "PNG"
+        })
+
+    animation_specs = {
+        "timer_warning": "Pulse the countdown frame when time is low.",
+        "secret_reveal": "Reveal hidden information as a short four-frame card transition.",
+        "phase_transition": "Transition between game phases with a compact night/day-style wipe.",
+        "victory": "Brief pixel burst for a confirmed success or victory event.",
+        "defeat": "Brief restrained pixel effect for a confirmed failure or defeat event."
+    }
+    for name, purpose in animation_specs.items():
+        path = COMMON / "animations" / f"{name}_spritesheet.png"
+        image = make_animation_sheet(name)
+        image.save_png(path)
+        manifest["animations"].append({
+            "name": path.name, "path": str(path.relative_to(ROOT)),
+            "function": purpose, "format": "PNG",
+            "frame_size": "64x64", "frame_count": 4,
+            "layout": "horizontal", "suggested_playback_fps": 6,
+            "suggested_hold_final_ms": 1333, "suggested_duration_ms": 2000
+        })
+
+    for name, notes in SFX.items():
+        if name.startswith("games/"):
+            _, game_slug, sound_name = name.split("/", 2)
+            path = AUDIO / "games" / game_slug / f"{sound_name}.wav"
+        else:
+            path = AUDIO / "common" / f"{name}.wav"
+        write_wave(path, synth_notes(notes))
+        manifest["audio"].append({
+            "name": path.name, "path": str(path.relative_to(ROOT)),
+            "function": f"Original low-volume chiptune cue: {name.replace('/', ' ')}.",
+            "format": "WAV", "sample_rate_hz": 22050, "channels": 1, "bit_depth": 16
+        })
+
+    for name, notes in BGM.items():
+        path = AUDIO / "music" / f"{name}.wav"
+        make_bgm(path, notes)
+        manifest["audio"].append({
+            "name": path.name, "path": str(path.relative_to(ROOT)),
+            "function": f"Original optional chiptune loop for the {name.replace('_', ' ')} category.",
+            "format": "WAV", "sample_rate_hz": 22050, "channels": 1, "bit_depth": 16,
+            "loop": True
+        })
+
+    (ROOT / "asset_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    main()

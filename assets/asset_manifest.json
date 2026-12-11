@@ -1,0 +1,741 @@
+{
+  "style": "Dark retro pixel art; crisp nearest-neighbor scaling; original generated artwork/audio.",
+  "palette": {
+    "obsidian": "#0B0D12",
+    "slate_night": "#141821",
+    "elevated_night": "#1C2230",
+    "border": "#2A3244",
+    "gold_brass": "#D4A853",
+    "gold_muted": "#8E6F32",
+    "arcane_teal": "#2DD4BF",
+    "crimson_threat": "#E11D48",
+    "sky_accent": "#38BDF8",
+    "amber_warn": "#F59E0B",
+    "ivory": "#F3F4F6",
+    "silver": "#9CA3AF"
+  },
+  "games": [
+    {
+      "id": "boom",
+      "title": "BOOM",
+      "theme": "Arcade Party",
+      "assets": [
+        {
+          "name": "boom_icon.png",
+          "path": "games/boom/boom_icon.png",
+          "function": "Transparent pixel-art game icon for BOOM.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "boom_cover.png",
+          "path": "games/boom/boom_cover.png",
+          "function": "Title-free landscape cover for BOOM; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "ticket-to-ride",
+      "title": "TICKET TO RIDE",
+      "theme": "Retro Railway Adventure",
+      "assets": [
+        {
+          "name": "ticket_to_ride_icon.png",
+          "path": "games/ticket-to-ride/ticket_to_ride_icon.png",
+          "function": "Transparent pixel-art game icon for TICKET TO RIDE.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "ticket_to_ride_cover.png",
+          "path": "games/ticket-to-ride/ticket_to_ride_cover.png",
+          "function": "Title-free landscape cover for TICKET TO RIDE; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "coup",
+      "title": "COUP",
+      "theme": "Royal Political Intrigue",
+      "assets": [
+        {
+          "name": "coup_icon.png",
+          "path": "games/coup/coup_icon.png",
+          "function": "Transparent pixel-art game icon for COUP.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "coup_cover.png",
+          "path": "games/coup/coup_cover.png",
+          "function": "Title-free landscape cover for COUP; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "santorini",
+      "title": "SANTORINI",
+      "theme": "Greek Mythology",
+      "assets": [
+        {
+          "name": "santorini_icon.png",
+          "path": "games/santorini/santorini_icon.png",
+          "function": "Transparent pixel-art game icon for SANTORINI.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "santorini_cover.png",
+          "path": "games/santorini/santorini_cover.png",
+          "function": "Title-free landscape cover for SANTORINI; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "impostor",
+      "title": "IMPOSTOR",
+      "theme": "Sci-Fi Social Deduction",
+      "assets": [
+        {
+          "name": "impostor_icon.png",
+          "path": "games/impostor/impostor_icon.png",
+          "function": "Transparent pixel-art game icon for IMPOSTOR.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "impostor_cover.png",
+          "path": "games/impostor/impostor_cover.png",
+          "function": "Title-free landscape cover for IMPOSTOR; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "the-chameleon",
+      "title": "THE CHAMELEON",
+      "theme": "Mystery Detective",
+      "assets": [
+        {
+          "name": "the_chameleon_icon.png",
+          "path": "games/the-chameleon/the_chameleon_icon.png",
+          "function": "Transparent pixel-art game icon for THE CHAMELEON.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "the_chameleon_cover.png",
+          "path": "games/the-chameleon/the_chameleon_cover.png",
+          "function": "Title-free landscape cover for THE CHAMELEON; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "codenames",
+      "title": "CODENAMES",
+      "theme": "Secret Agent",
+      "assets": [
+        {
+          "name": "codenames_icon.png",
+          "path": "games/codenames/codenames_icon.png",
+          "function": "Transparent pixel-art game icon for CODENAMES.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "codenames_cover.png",
+          "path": "games/codenames/codenames_cover.png",
+          "function": "Title-free landscape cover for CODENAMES; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "decrypto",
+      "title": "DECRYPTO",
+      "theme": "Cryptography",
+      "assets": [
+        {
+          "name": "decrypto_icon.png",
+          "path": "games/decrypto/decrypto_icon.png",
+          "function": "Transparent pixel-art game icon for DECRYPTO.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "decrypto_cover.png",
+          "path": "games/decrypto/decrypto_cover.png",
+          "function": "Title-free landscape cover for DECRYPTO; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "title": "COOP",
+      "theme": "Cooperative Mission",
+      "assets": [
+        {
+          "name": "coop_icon.png",
+          "path": "games/coop/coop_icon.png",
+          "function": "Transparent pixel-art game icon for COOP.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "coop_cover.png",
+          "path": "games/coop/coop_cover.png",
+          "function": "Title-free landscape cover for COOP; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "twenty-faces",
+      "title": "TWENTY FACES",
+      "theme": "Character Guessing Mystery",
+      "assets": [
+        {
+          "name": "twenty_faces_icon.png",
+          "path": "games/twenty-faces/twenty_faces_icon.png",
+          "function": "Transparent pixel-art game icon for TWENTY FACES.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "twenty_faces_cover.png",
+          "path": "games/twenty-faces/twenty_faces_cover.png",
+          "function": "Title-free landscape cover for TWENTY FACES; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "bunker",
+      "title": "BUNKER",
+      "theme": "Post-Apocalyptic Survival",
+      "assets": [
+        {
+          "name": "bunker_icon.png",
+          "path": "games/bunker/bunker_icon.png",
+          "function": "Transparent pixel-art game icon for BUNKER.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "bunker_cover.png",
+          "path": "games/bunker/bunker_cover.png",
+          "function": "Title-free landscape cover for BUNKER; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "stop-jory",
+      "title": "STOP JORY",
+      "theme": "Spy Investigation",
+      "assets": [
+        {
+          "name": "stop_jory_icon.png",
+          "path": "games/stop-jory/stop_jory_icon.png",
+          "function": "Transparent pixel-art game icon for STOP JORY.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "stop_jory_cover.png",
+          "path": "games/stop-jory/stop_jory_cover.png",
+          "function": "Title-free landscape cover for STOP JORY; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "werewolf",
+      "title": "WEREWOLF",
+      "theme": "Dark Fantasy Village",
+      "assets": [
+        {
+          "name": "werewolf_icon.png",
+          "path": "games/werewolf/werewolf_icon.png",
+          "function": "Transparent pixel-art game icon for WEREWOLF.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "werewolf_cover.png",
+          "path": "games/werewolf/werewolf_cover.png",
+          "function": "Title-free landscape cover for WEREWOLF; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "avalon",
+      "title": "AVALON",
+      "theme": "Medieval Arthurian Fantasy",
+      "assets": [
+        {
+          "name": "avalon_icon.png",
+          "path": "games/avalon/avalon_icon.png",
+          "function": "Transparent pixel-art game icon for AVALON.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "avalon_cover.png",
+          "path": "games/avalon/avalon_cover.png",
+          "function": "Title-free landscape cover for AVALON; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "secret-hitler",
+      "title": "SECRET HITLER",
+      "theme": "Historical Political Mystery",
+      "assets": [
+        {
+          "name": "secret_hitler_icon.png",
+          "path": "games/secret-hitler/secret_hitler_icon.png",
+          "function": "Transparent pixel-art game icon for SECRET HITLER.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "secret_hitler_cover.png",
+          "path": "games/secret-hitler/secret_hitler_cover.png",
+          "function": "Title-free landscape cover for SECRET HITLER; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "ok-bridge",
+      "title": "OK BRIDGE",
+      "theme": "Arcade Team Challenge",
+      "assets": [
+        {
+          "name": "ok_bridge_icon.png",
+          "path": "games/ok-bridge/ok_bridge_icon.png",
+          "function": "Transparent pixel-art game icon for OK BRIDGE.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "ok_bridge_cover.png",
+          "path": "games/ok-bridge/ok_bridge_cover.png",
+          "function": "Title-free landscape cover for OK BRIDGE; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    },
+    {
+      "id": "bartender",
+      "title": "BARTENDER",
+      "theme": "Retro Pixel Tavern",
+      "assets": [
+        {
+          "name": "bartender_icon.png",
+          "path": "games/bartender/bartender_icon.png",
+          "function": "Transparent pixel-art game icon for BARTENDER.",
+          "dimensions": "128x128",
+          "format": "PNG"
+        },
+        {
+          "name": "bartender_cover.png",
+          "path": "games/bartender/bartender_cover.png",
+          "function": "Title-free landscape cover for BARTENDER; reserve left-side negative space for app-rendered title.",
+          "dimensions": "512x288",
+          "format": "PNG"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "name": "ui_kit.png",
+      "path": "common/ui/ui_kit.png",
+      "function": "Pixel button states, panel, card frame, and status badge atlas.",
+      "dimensions": "384x192",
+      "format": "PNG"
+    },
+    {
+      "name": "timer.png",
+      "path": "common/icons/timer.png",
+      "function": "Pixel timer icon for countdown UI.",
+      "dimensions": "64x64",
+      "format": "PNG"
+    },
+    {
+      "name": "loading_background.png",
+      "path": "common/backgrounds/loading_background.png",
+      "function": "Reusable dark pixel-art loading background.",
+      "dimensions": "320x180",
+      "format": "PNG"
+    }
+  ],
+  "animations": [
+    {
+      "name": "timer_warning_spritesheet.png",
+      "path": "common/animations/timer_warning_spritesheet.png",
+      "function": "Pulse the countdown frame when time is low.",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "secret_reveal_spritesheet.png",
+      "path": "common/animations/secret_reveal_spritesheet.png",
+      "function": "Reveal hidden information as a short four-frame card transition.",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "phase_transition_spritesheet.png",
+      "path": "common/animations/phase_transition_spritesheet.png",
+      "function": "Transition between game phases with a compact night/day-style wipe.",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "victory_spritesheet.png",
+      "path": "common/animations/victory_spritesheet.png",
+      "function": "Brief pixel burst for a confirmed success or victory event.",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "defeat_spritesheet.png",
+      "path": "common/animations/defeat_spritesheet.png",
+      "function": "Brief restrained pixel effect for a confirmed failure or defeat event.",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    }
+  ],
+  "audio": [
+    {
+      "name": "ui_click.wav",
+      "path": "audio/common/ui_click.wav",
+      "function": "Original low-volume chiptune cue: ui_click.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "ui_hover.wav",
+      "path": "audio/common/ui_hover.wav",
+      "function": "Original low-volume chiptune cue: ui_hover.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "phase_start.wav",
+      "path": "audio/common/phase_start.wav",
+      "function": "Original low-volume chiptune cue: phase_start.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "timer_tick.wav",
+      "path": "audio/common/timer_tick.wav",
+      "function": "Original low-volume chiptune cue: timer_tick.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "timer_warning.wav",
+      "path": "audio/common/timer_warning.wav",
+      "function": "Original low-volume chiptune cue: timer_warning.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "vote_start.wav",
+      "path": "audio/common/vote_start.wav",
+      "function": "Original low-volume chiptune cue: vote_start.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "vote_confirm.wav",
+      "path": "audio/common/vote_confirm.wav",
+      "function": "Original low-volume chiptune cue: vote_confirm.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "secret_reveal.wav",
+      "path": "audio/common/secret_reveal.wav",
+      "function": "Original low-volume chiptune cue: secret_reveal.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "success.wav",
+      "path": "audio/common/success.wav",
+      "function": "Original low-volume chiptune cue: success.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "failure.wav",
+      "path": "audio/common/failure.wav",
+      "function": "Original low-volume chiptune cue: failure.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "victory.wav",
+      "path": "audio/common/victory.wav",
+      "function": "Original low-volume chiptune cue: victory.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "defeat.wav",
+      "path": "audio/common/defeat.wav",
+      "function": "Original low-volume chiptune cue: defeat.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "game_start.wav",
+      "path": "audio/common/game_start.wav",
+      "function": "Original low-volume chiptune cue: game_start.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "boom_pop.wav",
+      "path": "audio/games/boom/boom_pop.wav",
+      "function": "Original low-volume chiptune cue: games boom boom_pop.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "train_whistle.wav",
+      "path": "audio/games/ticket-to-ride/train_whistle.wav",
+      "function": "Original low-volume chiptune cue: games ticket-to-ride train_whistle.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "card_reveal.wav",
+      "path": "audio/games/coup/card_reveal.wav",
+      "function": "Original low-volume chiptune cue: games coup card_reveal.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "build_place.wav",
+      "path": "audio/games/santorini/build_place.wav",
+      "function": "Original low-volume chiptune cue: games santorini build_place.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "impostor_detect.wav",
+      "path": "audio/games/impostor/impostor_detect.wav",
+      "function": "Original low-volume chiptune cue: games impostor impostor_detect.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "cipher_decrypt.wav",
+      "path": "audio/games/decrypto/cipher_decrypt.wav",
+      "function": "Original low-volume chiptune cue: games decrypto cipher_decrypt.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "bunker_alarm.wav",
+      "path": "audio/games/bunker/bunker_alarm.wav",
+      "function": "Original low-volume chiptune cue: games bunker bunker_alarm.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "werewolf_night.wav",
+      "path": "audio/games/werewolf/werewolf_night.wav",
+      "function": "Original low-volume chiptune cue: games werewolf werewolf_night.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "tavern_glass.wav",
+      "path": "audio/games/bartender/tavern_glass.wav",
+      "function": "Original low-volume chiptune cue: games bartender tavern_glass.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "mystery.wav",
+      "path": "audio/music/mystery.wav",
+      "function": "Original optional chiptune loop for the mystery category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "fantasy.wav",
+      "path": "audio/music/fantasy.wav",
+      "function": "Original optional chiptune loop for the fantasy category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "sci_fi.wav",
+      "path": "audio/music/sci_fi.wav",
+      "function": "Original optional chiptune loop for the sci fi category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "adventure.wav",
+      "path": "audio/music/adventure.wav",
+      "function": "Original optional chiptune loop for the adventure category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "arcade_party.wav",
+      "path": "audio/music/arcade_party.wav",
+      "function": "Original optional chiptune loop for the arcade party category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "dark_atmosphere.wav",
+      "path": "audio/music/dark_atmosphere.wav",
+      "function": "Original optional chiptune loop for the dark atmosphere category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "victory.wav",
+      "path": "audio/music/victory.wav",
+      "function": "Original optional chiptune loop for the victory category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    },
+    {
+      "name": "defeat.wav",
+      "path": "audio/music/defeat.wav",
+      "function": "Original optional chiptune loop for the defeat category.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16,
+      "loop": true
+    }
+  ]
+}
