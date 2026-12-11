@@ -13,9 +13,10 @@ This is the first production tranche following the Stage 1 audit. The original a
 - `audio/common/*.wav`: 13 original UI/gameplay cues.
 - `audio/games/<game-id>/*.wav`: 17 original game-specific cues, one per game.
 - `audio/music/*.wav`: eight optional original category loops, including victory and defeat.
+- `audio/ogg/**/*.ogg`: compressed offline OGG/Vorbis distribution versions of all 38 WAV masters.
 - `asset_manifest.json`: names, paths, dimensions, functions, palette, and audio/animation metadata.
 
-All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit. No external media or copyrighted game audio is used. Current generated payload is approximately 1.9 MB.
+All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit for SFX and 44100 Hz / 16-bit for BGM. SFX peaks are limited to 0.16 and BGM peaks to 0.08 linear amplitude. No external media or copyrighted game audio is used. The complete pack, including WAV masters and OGG distribution files, is approximately 3.5 MB.
 
 ## Stage 4 progress — Game-specific sets
 
@@ -37,12 +38,15 @@ The generator uses only the Python standard library:
 
 ```sh
 python assets/generate_pixel_assets.py
+python assets/build_audio_distribution.py
 ```
+
+The second command requires `ffmpeg` with `libvorbis`; it writes OGG/Vorbis files and adds their paths and source relationships to the manifest. WAV files remain the editable masters.
 
 ## Integration notes
 
 The project checkout contains no Android app code, so these files are not wired into screens or `ChiptuneAudioEngine`. Use `asset_manifest.json` as the lookup source. For Android, package pixel art as non-density-scaled resources (for example `drawable-nodpi`) and disable bitmap filtering when scaling; verify the exact loader and screen crop behavior against the real app before integration. Covers are designed for landscape presentation and may need center-crop/letterbox rules on portrait screens.
 
-Treat WAVs as masters. Before routing them to an existing audio engine, inspect that engine's supported formats and event mapping to avoid duplicate playback. Keep music opt-in and do not play both the engine's existing cue and the corresponding asset for the same event.
+Treat WAVs as masters and OGG/Vorbis as Android distribution assets. Before routing audio to an existing engine, inspect that engine's supported formats and event mapping to avoid duplicate playback. Keep music opt-in and do not play both the engine's existing cue and the corresponding asset for the same event.
 
 This pack does not yet include additional character/prop variants, gameplay card sets, detailed game-board illustrations, or video. Those need the actual screens and event/state model so production stays tied to gameplay rather than inventing UI.

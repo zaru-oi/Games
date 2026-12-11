@@ -1250,7 +1250,7 @@
       "path": "audio/music/mystery.wav",
       "function": "Original optional chiptune loop for the mystery category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1260,7 +1260,7 @@
       "path": "audio/music/fantasy.wav",
       "function": "Original optional chiptune loop for the fantasy category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1270,7 +1270,7 @@
       "path": "audio/music/sci_fi.wav",
       "function": "Original optional chiptune loop for the sci fi category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1280,7 +1280,7 @@
       "path": "audio/music/adventure.wav",
       "function": "Original optional chiptune loop for the adventure category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1290,7 +1290,7 @@
       "path": "audio/music/arcade_party.wav",
       "function": "Original optional chiptune loop for the arcade party category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1300,7 +1300,7 @@
       "path": "audio/music/dark_atmosphere.wav",
       "function": "Original optional chiptune loop for the dark atmosphere category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1310,7 +1310,7 @@
       "path": "audio/music/victory.wav",
       "function": "Original optional chiptune loop for the victory category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
@@ -1320,10 +1320,390 @@
       "path": "audio/music/defeat.wav",
       "function": "Original optional chiptune loop for the defeat category.",
       "format": "WAV",
-      "sample_rate_hz": 22050,
+      "sample_rate_hz": 44100,
       "channels": 1,
       "bit_depth": 16,
       "loop": true
+    },
+    {
+      "name": "defeat.ogg",
+      "path": "audio/ogg/common/defeat.ogg",
+      "function": "OGG/Vorbis distribution encode of common/defeat.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/defeat.wav"
+    },
+    {
+      "name": "failure.ogg",
+      "path": "audio/ogg/common/failure.ogg",
+      "function": "OGG/Vorbis distribution encode of common/failure.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/failure.wav"
+    },
+    {
+      "name": "game_start.ogg",
+      "path": "audio/ogg/common/game_start.ogg",
+      "function": "OGG/Vorbis distribution encode of common/game_start.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/game_start.wav"
+    },
+    {
+      "name": "phase_start.ogg",
+      "path": "audio/ogg/common/phase_start.ogg",
+      "function": "OGG/Vorbis distribution encode of common/phase_start.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/phase_start.wav"
+    },
+    {
+      "name": "secret_reveal.ogg",
+      "path": "audio/ogg/common/secret_reveal.ogg",
+      "function": "OGG/Vorbis distribution encode of common/secret_reveal.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/secret_reveal.wav"
+    },
+    {
+      "name": "success.ogg",
+      "path": "audio/ogg/common/success.ogg",
+      "function": "OGG/Vorbis distribution encode of common/success.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/success.wav"
+    },
+    {
+      "name": "timer_tick.ogg",
+      "path": "audio/ogg/common/timer_tick.ogg",
+      "function": "OGG/Vorbis distribution encode of common/timer_tick.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/timer_tick.wav"
+    },
+    {
+      "name": "timer_warning.ogg",
+      "path": "audio/ogg/common/timer_warning.ogg",
+      "function": "OGG/Vorbis distribution encode of common/timer_warning.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/timer_warning.wav"
+    },
+    {
+      "name": "ui_click.ogg",
+      "path": "audio/ogg/common/ui_click.ogg",
+      "function": "OGG/Vorbis distribution encode of common/ui_click.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/ui_click.wav"
+    },
+    {
+      "name": "ui_hover.ogg",
+      "path": "audio/ogg/common/ui_hover.ogg",
+      "function": "OGG/Vorbis distribution encode of common/ui_hover.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/ui_hover.wav"
+    },
+    {
+      "name": "victory.ogg",
+      "path": "audio/ogg/common/victory.ogg",
+      "function": "OGG/Vorbis distribution encode of common/victory.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/victory.wav"
+    },
+    {
+      "name": "vote_confirm.ogg",
+      "path": "audio/ogg/common/vote_confirm.ogg",
+      "function": "OGG/Vorbis distribution encode of common/vote_confirm.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/vote_confirm.wav"
+    },
+    {
+      "name": "vote_start.ogg",
+      "path": "audio/ogg/common/vote_start.ogg",
+      "function": "OGG/Vorbis distribution encode of common/vote_start.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/common/vote_start.wav"
+    },
+    {
+      "name": "quest_result.ogg",
+      "path": "audio/ogg/games/avalon/quest_result.ogg",
+      "function": "OGG/Vorbis distribution encode of games/avalon/quest_result.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/avalon/quest_result.wav"
+    },
+    {
+      "name": "tavern_glass.ogg",
+      "path": "audio/ogg/games/bartender/tavern_glass.ogg",
+      "function": "OGG/Vorbis distribution encode of games/bartender/tavern_glass.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/bartender/tavern_glass.wav"
+    },
+    {
+      "name": "boom_pop.ogg",
+      "path": "audio/ogg/games/boom/boom_pop.ogg",
+      "function": "OGG/Vorbis distribution encode of games/boom/boom_pop.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/boom/boom_pop.wav"
+    },
+    {
+      "name": "bunker_alarm.ogg",
+      "path": "audio/ogg/games/bunker/bunker_alarm.ogg",
+      "function": "OGG/Vorbis distribution encode of games/bunker/bunker_alarm.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/bunker/bunker_alarm.wav"
+    },
+    {
+      "name": "clue_found.ogg",
+      "path": "audio/ogg/games/codenames/clue_found.ogg",
+      "function": "OGG/Vorbis distribution encode of games/codenames/clue_found.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/codenames/clue_found.wav"
+    },
+    {
+      "name": "mission_complete.ogg",
+      "path": "audio/ogg/games/coop/mission_complete.ogg",
+      "function": "OGG/Vorbis distribution encode of games/coop/mission_complete.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/coop/mission_complete.wav"
+    },
+    {
+      "name": "card_reveal.ogg",
+      "path": "audio/ogg/games/coup/card_reveal.ogg",
+      "function": "OGG/Vorbis distribution encode of games/coup/card_reveal.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/coup/card_reveal.wav"
+    },
+    {
+      "name": "cipher_decrypt.ogg",
+      "path": "audio/ogg/games/decrypto/cipher_decrypt.ogg",
+      "function": "OGG/Vorbis distribution encode of games/decrypto/cipher_decrypt.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/decrypto/cipher_decrypt.wav"
+    },
+    {
+      "name": "impostor_detect.ogg",
+      "path": "audio/ogg/games/impostor/impostor_detect.ogg",
+      "function": "OGG/Vorbis distribution encode of games/impostor/impostor_detect.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/impostor/impostor_detect.wav"
+    },
+    {
+      "name": "point_score.ogg",
+      "path": "audio/ogg/games/ok-bridge/point_score.ogg",
+      "function": "OGG/Vorbis distribution encode of games/ok-bridge/point_score.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/ok-bridge/point_score.wav"
+    },
+    {
+      "name": "build_place.ogg",
+      "path": "audio/ogg/games/santorini/build_place.ogg",
+      "function": "OGG/Vorbis distribution encode of games/santorini/build_place.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/santorini/build_place.wav"
+    },
+    {
+      "name": "policy_stamp.ogg",
+      "path": "audio/ogg/games/secret-hitler/policy_stamp.ogg",
+      "function": "OGG/Vorbis distribution encode of games/secret-hitler/policy_stamp.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/secret-hitler/policy_stamp.wav"
+    },
+    {
+      "name": "arrest_confirm.ogg",
+      "path": "audio/ogg/games/stop-jory/arrest_confirm.ogg",
+      "function": "OGG/Vorbis distribution encode of games/stop-jory/arrest_confirm.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/stop-jory/arrest_confirm.wav"
+    },
+    {
+      "name": "disguise_shift.ogg",
+      "path": "audio/ogg/games/the-chameleon/disguise_shift.ogg",
+      "function": "OGG/Vorbis distribution encode of games/the-chameleon/disguise_shift.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/the-chameleon/disguise_shift.wav"
+    },
+    {
+      "name": "train_whistle.ogg",
+      "path": "audio/ogg/games/ticket-to-ride/train_whistle.ogg",
+      "function": "OGG/Vorbis distribution encode of games/ticket-to-ride/train_whistle.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/ticket-to-ride/train_whistle.wav"
+    },
+    {
+      "name": "candidate_eliminated.ogg",
+      "path": "audio/ogg/games/twenty-faces/candidate_eliminated.ogg",
+      "function": "OGG/Vorbis distribution encode of games/twenty-faces/candidate_eliminated.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/twenty-faces/candidate_eliminated.wav"
+    },
+    {
+      "name": "werewolf_night.ogg",
+      "path": "audio/ogg/games/werewolf/werewolf_night.ogg",
+      "function": "OGG/Vorbis distribution encode of games/werewolf/werewolf_night.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/games/werewolf/werewolf_night.wav"
+    },
+    {
+      "name": "adventure.ogg",
+      "path": "audio/ogg/music/adventure.ogg",
+      "function": "OGG/Vorbis distribution encode of music/adventure.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/adventure.wav"
+    },
+    {
+      "name": "arcade_party.ogg",
+      "path": "audio/ogg/music/arcade_party.ogg",
+      "function": "OGG/Vorbis distribution encode of music/arcade_party.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/arcade_party.wav"
+    },
+    {
+      "name": "dark_atmosphere.ogg",
+      "path": "audio/ogg/music/dark_atmosphere.ogg",
+      "function": "OGG/Vorbis distribution encode of music/dark_atmosphere.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/dark_atmosphere.wav"
+    },
+    {
+      "name": "defeat.ogg",
+      "path": "audio/ogg/music/defeat.ogg",
+      "function": "OGG/Vorbis distribution encode of music/defeat.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/defeat.wav"
+    },
+    {
+      "name": "fantasy.ogg",
+      "path": "audio/ogg/music/fantasy.ogg",
+      "function": "OGG/Vorbis distribution encode of music/fantasy.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/fantasy.wav"
+    },
+    {
+      "name": "mystery.ogg",
+      "path": "audio/ogg/music/mystery.ogg",
+      "function": "OGG/Vorbis distribution encode of music/mystery.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/mystery.wav"
+    },
+    {
+      "name": "sci_fi.ogg",
+      "path": "audio/ogg/music/sci_fi.ogg",
+      "function": "OGG/Vorbis distribution encode of music/sci_fi.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/sci_fi.wav"
+    },
+    {
+      "name": "victory.ogg",
+      "path": "audio/ogg/music/victory.ogg",
+      "function": "OGG/Vorbis distribution encode of music/victory.wav.",
+      "format": "OGG/Vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "quality": 3,
+      "source_wav": "audio/music/victory.wav"
     }
   ]
 }

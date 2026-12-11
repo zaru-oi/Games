@@ -1202,9 +1202,9 @@ def synth_notes(notes, rate=22050, volume=0.16):
 
 SFX = {
     "ui_click": [(880, .055, "square"), (1175, .045, "square")],
-    "ui_hover": [(660, .065, "triangle")],
+    "ui_hover": [(660, .09, "triangle")],
     "phase_start": [(392, .12, "triangle"), (587, .16, "triangle")],
-    "timer_tick": [(880, .07, "square")],
+    "timer_tick": [(880, .09, "square")],
     "timer_warning": [(740, .12, "square"), (587, .12, "square"), (740, .12, "square")],
     "vote_start": [(330, .13, "square"), (440, .13, "square"), (554, .18, "triangle")],
     "vote_confirm": [(660, .07, "square"), (880, .1, "triangle")],
@@ -1234,7 +1234,7 @@ SFX = {
 }
 
 
-def make_bgm(path, notes, rate=22050, beat=.45):
+def make_bgm(path, notes, rate=44100, beat=.45):
     pattern = []
     for note in notes:
         pattern.extend([(note, beat * .88, "triangle")])
@@ -1375,7 +1375,7 @@ def main():
         manifest["audio"].append({
             "name": path.name, "path": str(path.relative_to(ROOT)),
             "function": f"Original optional chiptune loop for the {name.replace('_', ' ')} category.",
-            "format": "WAV", "sample_rate_hz": 22050, "channels": 1, "bit_depth": 16,
+            "format": "WAV", "sample_rate_hz": 44100, "channels": 1, "bit_depth": 16,
             "loop": True
         })
 
