@@ -273,6 +273,33 @@
           "function": "Title-free landscape cover for THE CHAMELEON; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "the_chameleon_background_investigation.png",
+          "path": "games/the-chameleon/the_chameleon_background_investigation.png",
+          "function": "Game-specific investigation scene for THE CHAMELEON.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "the_chameleon_sprite_chameleon.png",
+          "path": "games/the-chameleon/the_chameleon_sprite_chameleon.png",
+          "function": "Transparent chameleon gameplay sprite for THE CHAMELEON.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "the_chameleon_disguise_spritesheet.png",
+          "path": "games/the-chameleon/the_chameleon_disguise_spritesheet.png",
+          "function": "Four-frame disguise gameplay effect for THE CHAMELEON.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -294,6 +321,33 @@
           "function": "Title-free landscape cover for CODENAMES; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "codenames_background_intel.png",
+          "path": "games/codenames/codenames_background_intel.png",
+          "function": "Game-specific intel scene for CODENAMES.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "codenames_sprite_agent.png",
+          "path": "games/codenames/codenames_sprite_agent.png",
+          "function": "Transparent agent gameplay sprite for CODENAMES.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "codenames_word_reveal_spritesheet.png",
+          "path": "games/codenames/codenames_word_reveal_spritesheet.png",
+          "function": "Four-frame word reveal gameplay effect for CODENAMES.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -315,6 +369,33 @@
           "function": "Title-free landscape cover for DECRYPTO; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "decrypto_background_terminal.png",
+          "path": "games/decrypto/decrypto_background_terminal.png",
+          "function": "Game-specific terminal scene for DECRYPTO.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "decrypto_sprite_cipher_machine.png",
+          "path": "games/decrypto/decrypto_sprite_cipher_machine.png",
+          "function": "Transparent cipher_machine gameplay sprite for DECRYPTO.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "decrypto_decrypt_spritesheet.png",
+          "path": "games/decrypto/decrypto_decrypt_spritesheet.png",
+          "function": "Four-frame decrypt gameplay effect for DECRYPTO.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -336,6 +417,33 @@
           "function": "Title-free landscape cover for COOP; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "coop_background_operations.png",
+          "path": "games/coop/coop_background_operations.png",
+          "function": "Game-specific operations scene for COOP.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "coop_sprite_vault.png",
+          "path": "games/coop/coop_sprite_vault.png",
+          "function": "Transparent vault gameplay sprite for COOP.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "coop_mission_complete_spritesheet.png",
+          "path": "games/coop/coop_mission_complete_spritesheet.png",
+          "function": "Four-frame mission complete gameplay effect for COOP.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -357,6 +465,33 @@
           "function": "Title-free landscape cover for TWENTY FACES; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "twenty_faces_background_portrait_board.png",
+          "path": "games/twenty-faces/twenty_faces_background_portrait_board.png",
+          "function": "Game-specific portrait_board scene for TWENTY FACES.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "twenty_faces_sprite_suspect_cards.png",
+          "path": "games/twenty-faces/twenty_faces_sprite_suspect_cards.png",
+          "function": "Transparent suspect_cards gameplay sprite for TWENTY FACES.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "twenty_faces_elimination_spritesheet.png",
+          "path": "games/twenty-faces/twenty_faces_elimination_spritesheet.png",
+          "function": "Four-frame elimination gameplay effect for TWENTY FACES.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -378,6 +513,33 @@
           "function": "Title-free landscape cover for BUNKER; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "bunker_background_wasteland.png",
+          "path": "games/bunker/bunker_background_wasteland.png",
+          "function": "Game-specific wasteland scene for BUNKER.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "bunker_sprite_survival_kit.png",
+          "path": "games/bunker/bunker_sprite_survival_kit.png",
+          "function": "Transparent survival_kit gameplay sprite for BUNKER.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "bunker_hazard_warning_spritesheet.png",
+          "path": "games/bunker/bunker_hazard_warning_spritesheet.png",
+          "function": "Four-frame hazard warning gameplay effect for BUNKER.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -399,6 +561,33 @@
           "function": "Title-free landscape cover for STOP JORY; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "stop_jory_background_investigation.png",
+          "path": "games/stop-jory/stop_jory_background_investigation.png",
+          "function": "Game-specific investigation scene for STOP JORY.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "stop_jory_sprite_detective.png",
+          "path": "games/stop-jory/stop_jory_sprite_detective.png",
+          "function": "Transparent detective gameplay sprite for STOP JORY.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "stop_jory_arrest_spritesheet.png",
+          "path": "games/stop-jory/stop_jory_arrest_spritesheet.png",
+          "function": "Four-frame arrest gameplay effect for STOP JORY.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -420,6 +609,33 @@
           "function": "Title-free landscape cover for WEREWOLF; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "werewolf_background_night_village.png",
+          "path": "games/werewolf/werewolf_background_night_village.png",
+          "function": "Game-specific night_village scene for WEREWOLF.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "werewolf_sprite_werewolf.png",
+          "path": "games/werewolf/werewolf_sprite_werewolf.png",
+          "function": "Transparent werewolf gameplay sprite for WEREWOLF.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "werewolf_night_to_day_spritesheet.png",
+          "path": "games/werewolf/werewolf_night_to_day_spritesheet.png",
+          "function": "Four-frame night to day gameplay effect for WEREWOLF.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -441,6 +657,33 @@
           "function": "Title-free landscape cover for AVALON; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "avalon_background_camelot.png",
+          "path": "games/avalon/avalon_background_camelot.png",
+          "function": "Game-specific camelot scene for AVALON.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "avalon_sprite_knight.png",
+          "path": "games/avalon/avalon_sprite_knight.png",
+          "function": "Transparent knight gameplay sprite for AVALON.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "avalon_mission_result_spritesheet.png",
+          "path": "games/avalon/avalon_mission_result_spritesheet.png",
+          "function": "Four-frame mission result gameplay effect for AVALON.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -462,6 +705,33 @@
           "function": "Title-free landscape cover for SECRET HITLER; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "secret_hitler_background_parliament.png",
+          "path": "games/secret-hitler/secret_hitler_background_parliament.png",
+          "function": "Game-specific parliament scene for SECRET HITLER.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "secret_hitler_sprite_delegate.png",
+          "path": "games/secret-hitler/secret_hitler_sprite_delegate.png",
+          "function": "Transparent delegate gameplay sprite for SECRET HITLER.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "secret_hitler_policy_reveal_spritesheet.png",
+          "path": "games/secret-hitler/secret_hitler_policy_reveal_spritesheet.png",
+          "function": "Four-frame policy reveal gameplay effect for SECRET HITLER.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -483,6 +753,33 @@
           "function": "Title-free landscape cover for OK BRIDGE; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "ok_bridge_background_arena.png",
+          "path": "games/ok-bridge/ok_bridge_background_arena.png",
+          "function": "Game-specific arena scene for OK BRIDGE.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "ok_bridge_sprite_relay_bridge.png",
+          "path": "games/ok-bridge/ok_bridge_sprite_relay_bridge.png",
+          "function": "Transparent relay_bridge gameplay sprite for OK BRIDGE.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "ok_bridge_point_score_spritesheet.png",
+          "path": "games/ok-bridge/ok_bridge_point_score_spritesheet.png",
+          "function": "Four-frame point score gameplay effect for OK BRIDGE.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -504,6 +801,33 @@
           "function": "Title-free landscape cover for BARTENDER; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "bartender_background_tavern.png",
+          "path": "games/bartender/bartender_background_tavern.png",
+          "function": "Game-specific tavern scene for BARTENDER.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "bartender_sprite_bartender.png",
+          "path": "games/bartender/bartender_sprite_bartender.png",
+          "function": "Transparent bartender gameplay sprite for BARTENDER.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "bartender_serve_order_spritesheet.png",
+          "path": "games/bartender/bartender_serve_order_spritesheet.png",
+          "function": "Four-frame serve order gameplay effect for BARTENDER.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     }
@@ -536,6 +860,7 @@
       "name": "timer_warning_spritesheet.png",
       "path": "common/animations/timer_warning_spritesheet.png",
       "function": "Pulse the countdown frame when time is low.",
+      "dimensions": "256x64",
       "format": "PNG",
       "frame_size": "64x64",
       "frame_count": 4,
@@ -548,6 +873,7 @@
       "name": "secret_reveal_spritesheet.png",
       "path": "common/animations/secret_reveal_spritesheet.png",
       "function": "Reveal hidden information as a short four-frame card transition.",
+      "dimensions": "256x64",
       "format": "PNG",
       "frame_size": "64x64",
       "frame_count": 4,
@@ -560,6 +886,7 @@
       "name": "phase_transition_spritesheet.png",
       "path": "common/animations/phase_transition_spritesheet.png",
       "function": "Transition between game phases with a compact night/day-style wipe.",
+      "dimensions": "256x64",
       "format": "PNG",
       "frame_size": "64x64",
       "frame_count": 4,
@@ -572,6 +899,7 @@
       "name": "victory_spritesheet.png",
       "path": "common/animations/victory_spritesheet.png",
       "function": "Brief pixel burst for a confirmed success or victory event.",
+      "dimensions": "256x64",
       "format": "PNG",
       "frame_size": "64x64",
       "frame_count": 4,
@@ -584,6 +912,7 @@
       "name": "defeat_spritesheet.png",
       "path": "common/animations/defeat_spritesheet.png",
       "function": "Brief restrained pixel effect for a confirmed failure or defeat event.",
+      "dimensions": "256x64",
       "format": "PNG",
       "frame_size": "64x64",
       "frame_count": 4,
@@ -787,6 +1116,78 @@
       "name": "tavern_glass.wav",
       "path": "audio/games/bartender/tavern_glass.wav",
       "function": "Original low-volume chiptune cue: games bartender tavern_glass.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "disguise_shift.wav",
+      "path": "audio/games/the-chameleon/disguise_shift.wav",
+      "function": "Original low-volume chiptune cue: games the-chameleon disguise_shift.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "clue_found.wav",
+      "path": "audio/games/codenames/clue_found.wav",
+      "function": "Original low-volume chiptune cue: games codenames clue_found.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "mission_complete.wav",
+      "path": "audio/games/coop/mission_complete.wav",
+      "function": "Original low-volume chiptune cue: games coop mission_complete.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "candidate_eliminated.wav",
+      "path": "audio/games/twenty-faces/candidate_eliminated.wav",
+      "function": "Original low-volume chiptune cue: games twenty-faces candidate_eliminated.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "arrest_confirm.wav",
+      "path": "audio/games/stop-jory/arrest_confirm.wav",
+      "function": "Original low-volume chiptune cue: games stop-jory arrest_confirm.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "quest_result.wav",
+      "path": "audio/games/avalon/quest_result.wav",
+      "function": "Original low-volume chiptune cue: games avalon quest_result.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "policy_stamp.wav",
+      "path": "audio/games/secret-hitler/policy_stamp.wav",
+      "function": "Original low-volume chiptune cue: games secret-hitler policy_stamp.",
+      "format": "WAV",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "bit_depth": 16
+    },
+    {
+      "name": "point_score.wav",
+      "path": "audio/games/ok-bridge/point_score.wav",
+      "function": "Original low-volume chiptune cue: games ok-bridge point_score.",
       "format": "WAV",
       "sample_rate_hz": 22050,
       "channels": 1,

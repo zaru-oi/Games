@@ -153,6 +153,26 @@ GAMES = [
     ("bartender", "BARTENDER", "Retro Pixel Tavern", (39, 24, 38), (212, 69, 140), (241, 174, 71), "cocktail"),
 ]
 
+GAME_SPECIFIC_ASSETS = {
+    "boom": ("arcade", "bomb", "explosion"),
+    "ticket-to-ride": ("railway", "train", "train_moving"),
+    "coup": ("palace", "noble", "identity_reveal"),
+    "santorini": ("island", "deity", "building"),
+    "impostor": ("spaceship", "astronaut", "detection"),
+    "the-chameleon": ("investigation", "chameleon", "disguise"),
+    "codenames": ("intel", "agent", "word_reveal"),
+    "decrypto": ("terminal", "cipher_machine", "decrypt"),
+    "coop": ("operations", "vault", "mission_complete"),
+    "twenty-faces": ("portrait_board", "suspect_cards", "elimination"),
+    "bunker": ("wasteland", "survival_kit", "hazard_warning"),
+    "stop-jory": ("investigation", "detective", "arrest"),
+    "werewolf": ("night_village", "werewolf", "night_to_day"),
+    "avalon": ("camelot", "knight", "mission_result"),
+    "secret-hitler": ("parliament", "delegate", "policy_reveal"),
+    "ok-bridge": ("arena", "relay_bridge", "point_score"),
+    "bartender": ("tavern", "bartender", "serve_order"),
+}
+
 
 def draw_symbol(c, key, accent, second, light):
     outline, shadow = INK, (8, 11, 17, 255)
@@ -516,6 +536,156 @@ def make_game_background(game):
         c.rect(83, 25, 22, 2, accent + (255,))
         c.rect(83, 33, 12, 2, second + (255,))
         c.rect(83, 41, 20, 2, GOLD_DARK)
+    elif slug == "the-chameleon":
+        c.rect(0, 52, 128, 20, (15, 23, 29, 255))
+        c.rect(8, 8, 82, 45, (27, 38, 42, 255))
+        c.outline(8, 8, 82, 45, GOLD_DARK, 2)
+        for x, y in ((17, 18), (36, 31), (65, 16), (74, 40), (51, 45)):
+            c.rect(x, y, 5, 5, accent + (255,))
+        c.line(20, 20, 38, 33, RED, 1)
+        c.line(39, 33, 67, 18, RED, 1)
+        c.line(68, 19, 76, 42, RED, 1)
+        c.rect(101, 19, 18, 30, BORDER)
+        c.rect(105, 23, 10, 4, second + (255,))
+        c.rect(105, 31, 10, 2, SILVER)
+        c.rect(105, 37, 7, 2, SILVER)
+    elif slug == "codenames":
+        c.rect(0, 54, 128, 18, (13, 19, 29, 255))
+        for row in range(3):
+            for col in range(5):
+                x, y = 5 + col * 15, 8 + row * 15
+                c.rect(x, y, 12, 12, (30, 40, 52, 255))
+                c.outline(x, y, 12, 12, BORDER)
+                c.rect(x + 3, y + 3, 6, 2, accent + (255,))
+                if (row + col) % 4 == 0:
+                    c.rect(x + 3, y + 7, 4, 2, second + (255,))
+        c.rect(88, 8, 32, 46, (17, 27, 39, 255))
+        c.outline(88, 8, 32, 46, GOLD_DARK, 2)
+        c.rect(95, 16, 18, 3, SKY)
+        c.rect(95, 25, 18, 3, RED)
+        c.rect(95, 34, 18, 3, SKY)
+        c.rect(95, 43, 18, 3, BORDER)
+    elif slug == "decrypto":
+        c.rect(0, 51, 128, 21, (9, 18, 29, 255))
+        c.rect(7, 8, 114, 43, (15, 28, 41, 255))
+        c.outline(7, 8, 114, 43, accent + (255,), 2)
+        for row in range(4):
+            y = 15 + row * 8
+            c.rect(14, y, 6 + (row * 7) % 17, 3, second + (255,))
+            c.rect(43, y, 3, 3, TEAL)
+            c.rect(54, y, 6 + (row * 5) % 20, 3, accent + (255,))
+            c.rect(88, y, 3, 3, GOLD)
+            c.rect(99, y, 9 + (row * 3) % 14, 3, second + (255,))
+        c.rect(44, 56, 40, 4, BORDER)
+    elif slug == "coop":
+        c.rect(0, 52, 128, 20, (12, 22, 32, 255))
+        c.rect(7, 8, 43, 43, (20, 35, 46, 255))
+        c.outline(7, 8, 43, 43, accent + (255,), 2)
+        c.rect(14, 15, 29, 3, GOLD_DARK)
+        c.rect(14, 24, 21, 3, TEAL)
+        c.rect(14, 33, 29, 3, BORDER)
+        c.rect(14, 42, 16, 3, second + (255,))
+        c.rect(63, 12, 54, 42, BORDER)
+        c.rect(67, 16, 46, 34, (25, 42, 54, 255))
+        c.ellipse(76, 19, 28, 28, GOLD_DARK)
+        c.ellipse(80, 23, 20, 20, (24, 38, 48, 255))
+        c.rect(88, 26, 4, 14, GOLD)
+        c.rect(83, 31, 14, 4, GOLD)
+    elif slug == "twenty-faces":
+        c.rect(0, 52, 128, 20, (21, 18, 32, 255))
+        for row in range(2):
+            for col in range(5):
+                x, y = 8 + col * 22, 7 + row * 23
+                c.rect(x, y, 17, 19, (239, 230, 211, 255))
+                c.outline(x, y, 17, 19, GOLD_DARK)
+                c.rect(x + 4, y + 3, 9, 5, accent + (255,))
+                c.rect(x + 5, y + 8, 2, 2, INK)
+                c.rect(x + 11, y + 8, 2, 2, INK)
+                c.rect(x + 6, y + 12, 5, 2, second + (255,))
+                if (row * 5 + col) % 3 == 0:
+                    c.line(x + 2, y + 3, x + 14, y + 16, RED, 1)
+    elif slug == "bunker":
+        c.rect(0, 51, 128, 21, (26, 31, 31, 255))
+        c.rect(0, 47, 128, 5, (81, 76, 64, 255))
+        for x, h in ((4, 13), (19, 20), (43, 15), (103, 19), (119, 12)):
+            c.rect(x, 47 - h, 5, h, (46, 51, 48, 255))
+        c.rect(40, 17, 49, 37, (62, 69, 64, 255))
+        c.outline(40, 17, 49, 37, GOLD_DARK, 2)
+        c.rect(48, 24, 33, 30, (18, 25, 26, 255))
+        c.rect(53, 27, 24, 27, (37, 44, 43, 255))
+        for x in range(51, 78, 7):
+            c.rect(x, 19, 3, 3, accent + (255,))
+        c.rect(0, 64, 128, 8, (17, 23, 24, 255))
+    elif slug == "stop-jory":
+        c.rect(0, 53, 128, 19, (15, 21, 31, 255))
+        c.rect(7, 7, 74, 46, (27, 35, 46, 255))
+        c.outline(7, 7, 74, 46, GOLD_DARK, 2)
+        for x, y in ((17, 18), (39, 14), (58, 34)):
+            c.rect(x, y, 7, 9, IVORY)
+            c.rect(x + 2, y + 2, 3, 2, SKY)
+            c.rect(x + 2, y + 6, 3, 1, BORDER)
+        c.line(20, 22, 43, 18, RED, 1)
+        c.line(43, 18, 61, 38, RED, 1)
+        c.rect(91, 13, 25, 37, (37, 48, 61, 255))
+        c.rect(96, 17, 15, 4, accent + (255,))
+        c.rect(96, 27, 12, 2, SILVER)
+        c.rect(96, 34, 16, 2, SILVER)
+        c.rect(96, 41, 10, 2, SILVER)
+    elif slug == "werewolf":
+        c.rect(0, 48, 128, 24, (18, 20, 34, 255))
+        c.ellipse(72, 5, 29, 29, (211, 205, 161, 255))
+        c.ellipse(81, 7, 25, 25, (22, 23, 42, 255))
+        for x, h in ((4, 30), (18, 38), (36, 27), (94, 31), (113, 40)):
+            c.rect(x, 51 - h, 5, h, (28, 34, 44, 255))
+            c.rect(x + 2, 49 - h, 2, 6, (35, 47, 48, 255))
+        for x, y, w, h in ((48, 32, 15, 20), (66, 27, 18, 25), (85, 35, 13, 17)):
+            c.rect(x, y, w, h, (45, 43, 56, 255))
+            c.rect(x + 3, y - 5, w - 6, 6, second + (255,))
+            c.rect(x + w // 2 - 2, y + 8, 4, h - 8, (18, 22, 31, 255))
+    elif slug == "avalon":
+        c.rect(0, 52, 128, 20, (17, 27, 37, 255))
+        c.rect(8, 37, 111, 16, (38, 53, 66, 255))
+        c.rect(17, 21, 93, 18, (45, 62, 72, 255))
+        c.rect(28, 13, 70, 10, (54, 72, 79, 255))
+        c.rect(41, 7, 44, 8, (61, 79, 83, 255))
+        for x in (24, 51, 78, 103):
+            c.rect(x, 25, 9, 14, BORDER)
+            c.rect(x - 2, 22, 13, 4, second + (255,))
+        c.rect(0, 54, 128, 3, GOLD_DARK)
+    elif slug == "secret-hitler":
+        c.rect(0, 52, 128, 20, (27, 21, 27, 255))
+        c.rect(9, 8, 110, 45, (43, 35, 41, 255))
+        c.outline(9, 8, 110, 45, GOLD_DARK, 2)
+        c.rect(15, 13, 98, 3, second + (255,))
+        for row in range(3):
+            for col in range(6):
+                x, y = 17 + col * 15, 22 + row * 8
+                c.rect(x, y, 9, 4, (76, 66, 69, 255))
+                c.rect(x + 2, y + 1, 5, 1, GOLD_DARK)
+        c.rect(51, 43, 27, 7, (95, 47, 54, 255))
+        c.rect(58, 38, 13, 7, (130, 75, 73, 255))
+    elif slug == "ok-bridge":
+        c.rect(0, 54, 128, 18, (14, 24, 35, 255))
+        c.rect(4, 16, 23, 42, (38, 55, 69, 255))
+        c.rect(101, 16, 23, 42, (38, 55, 69, 255))
+        c.rect(8, 12, 15, 5, accent + (255,))
+        c.rect(105, 12, 15, 5, second + (255,))
+        for i in range(7):
+            x = 25 + i * 11
+            y = 41 - (2 if 1 < i < 6 else 0)
+            c.rect(x, y, 11, 12, GOLD_DARK)
+            c.rect(x + 1, y + 1, 9, 7, (62, 86, 93, 255))
+        c.rect(23, 51, 82, 4, BORDER)
+        c.rect(4, 58, 120, 4, (10, 17, 25, 255))
+    elif slug == "bartender":
+        c.rect(0, 49, 128, 23, (33, 20, 32, 255))
+        for x, y, w, h in ((8, 9, 23, 34), (39, 7, 22, 36), (70, 10, 22, 33), (100, 8, 20, 35)):
+            c.rect(x, y, w, h, (49, 31, 47, 255))
+            c.outline(x, y, w, h, GOLD_DARK)
+            c.rect(x + 4, y + 7, w - 8, 4, accent + (255,))
+            c.rect(x + 4, y + 19, w - 8, 2, second + (255,))
+        c.rect(0, 47, 128, 4, (92, 48, 67, 255))
+        c.rect(9, 58, 110, 5, GOLD_DARK)
     return c.resize_nearest(10)
 
 
@@ -556,6 +726,77 @@ def make_game_sprite(game):
             c.rect(x, 15, 3, 5, TEAL)
     elif slug == "impostor":
         draw_symbol(c, "astronaut", accent + (255,), second + (255,), IVORY)
+    elif slug == "the-chameleon":
+        draw_symbol(c, "chameleon", accent + (255,), second + (255,), IVORY)
+    elif slug == "codenames":
+        draw_symbol(c, "spy", accent + (255,), second + (255,), IVORY)
+    elif slug == "decrypto":
+        draw_symbol(c, "cipher", accent + (255,), second + (255,), IVORY)
+    elif slug == "coop":
+        draw_symbol(c, "vault", accent + (255,), second + (255,), IVORY)
+    elif slug == "twenty-faces":
+        draw_symbol(c, "faces", accent + (255,), second + (255,), IVORY)
+    elif slug == "bunker":
+        c.rect(12, 17, 40, 35, INK)
+        c.rect(16, 21, 32, 27, (66, 75, 70, 255))
+        c.outline(16, 21, 32, 27, GOLD_DARK, 2)
+        c.rect(20, 26, 10, 7, (34, 45, 45, 255))
+        c.rect(34, 26, 9, 7, second + (255,))
+        c.rect(20, 37, 23, 5, accent + (255,))
+        c.rect(14, 53, 38, 5, (126, 91, 56, 255))
+        for x in (18, 27, 36, 45):
+            c.rect(x, 56, 4, 4, INK)
+    elif slug == "stop-jory":
+        c.rect(19, 16, 26, 7, INK)
+        c.rect(15, 22, 34, 5, accent + (255,))
+        c.rect(22, 27, 20, 12, (39, 50, 67, 255))
+        c.rect(18, 38, 28, 19, INK)
+        c.rect(22, 40, 20, 14, (53, 67, 82, 255))
+        c.rect(27, 30, 3, 3, IVORY)
+        c.rect(35, 30, 3, 3, IVORY)
+        c.rect(28, 35, 8, 2, GOLD_DARK)
+        c.rect(10, 46, 8, 12, second + (255,))
+        c.rect(46, 46, 8, 12, second + (255,))
+        c.rect(27, 57, 10, 4, GOLD_DARK)
+    elif slug == "werewolf":
+        draw_symbol(c, "wolf", accent + (255,), second + (255,), IVORY)
+    elif slug == "avalon":
+        c.rect(20, 13, 24, 27, INK)
+        c.rect(23, 17, 18, 21, SILVER)
+        c.rect(26, 21, 12, 11, (35, 49, 62, 255))
+        c.rect(28, 24, 3, 3, GOLD)
+        c.rect(34, 24, 3, 3, GOLD)
+        c.rect(27, 35, 10, 3, INK)
+        c.rect(17, 39, 30, 17, (61, 93, 113, 255))
+        c.rect(12, 44, 8, 12, GOLD_DARK)
+        c.rect(44, 44, 8, 12, GOLD_DARK)
+        c.rect(29, 55, 7, 7, (112, 78, 51, 255))
+        c.rect(28, 6, 8, 8, GOLD)
+    elif slug == "secret-hitler":
+        c.rect(20, 17, 24, 40, INK)
+        c.rect(24, 20, 16, 17, (196, 155, 119, 255))
+        c.rect(22, 17, 20, 5, (57, 59, 67, 255))
+        c.rect(24, 28, 3, 3, INK)
+        c.rect(37, 28, 3, 3, INK)
+        c.rect(29, 33, 7, 2, RED)
+        c.rect(22, 38, 20, 14, (61, 78, 91, 255))
+        c.rect(29, 39, 6, 12, IVORY)
+        c.rect(18, 53, 28, 5, GOLD_DARK)
+    elif slug == "ok-bridge":
+        draw_symbol(c, "bridge", accent + (255,), second + (255,), IVORY)
+        c.rect(27, 12, 10, 4, GOLD)
+        c.rect(31, 8, 3, 6, GOLD_DARK)
+    elif slug == "bartender":
+        c.rect(22, 11, 20, 20, (205, 157, 118, 255))
+        c.rect(19, 8, 26, 7, INK)
+        c.rect(22, 7, 20, 5, (98, 50, 67, 255))
+        c.rect(26, 19, 3, 3, INK)
+        c.rect(36, 19, 3, 3, INK)
+        c.rect(29, 26, 8, 2, RED)
+        c.rect(16, 31, 32, 25, INK)
+        c.rect(20, 34, 24, 18, IVORY)
+        c.rect(26, 34, 12, 17, accent + (255,))
+        c.rect(11, 53, 42, 5, GOLD_DARK)
     return c
 
 
@@ -636,6 +877,127 @@ def make_game_animation(game):
                 c.rect(17, 57, 30, 3, RED)
                 c.rect(15, 5, 3, 5, RED)
                 c.rect(46, 5, 3, 5, RED)
+        elif slug == "the-chameleon":
+            draw_symbol(c, "chameleon", accent + (255,), second + (255,), IVORY)
+            for x, y in ((22, 28), (30, 31), (37, 27)):
+                c.rect(x, y, 4, 4, second + (255,) if frame % 2 else accent + (255,))
+            c.rect(9, 15, 3 + frame * 2, 2, IVORY)
+        elif slug == "codenames":
+            c.rect(12, 7, 40, 50, INK)
+            c.rect(16, 11, 32, 42, (27, 38, 51, 255))
+            c.outline(16, 11, 32, 42, GOLD_DARK, 2)
+            c.rect(21, 17, 22, 4, accent + (255,))
+            c.rect(21, 28, 22, 4, second + (255,) if frame >= 2 else BORDER)
+            c.rect(21, 39, 22, 4, SKY if frame == 3 else BORDER)
+            if frame >= 1:
+                c.rect(27, 23, 10, 4, IVORY)
+            if frame >= 2:
+                c.rect(27, 34, 10, 4, IVORY)
+        elif slug == "decrypto":
+            c.rect(8, 9, 48, 46, INK)
+            c.rect(12, 13, 40, 38, (12, 28, 42, 255))
+            c.outline(12, 13, 40, 38, accent + (255,), 2)
+            for row in range(4):
+                y = 19 + row * 7
+                shift = frame * 3
+                c.rect(17 + (row * 4 + shift) % 12, y, 8, 3, second + (255,))
+                c.rect(31 + (row * 3 + shift) % 10, y, 5, 3, TEAL)
+            c.rect(20, 45, 24, 2, GOLD_DARK)
+        elif slug == "coop":
+            c.rect(10, 9, 44, 46, INK)
+            c.rect(14, 13, 36, 38, (32, 49, 62, 255))
+            c.outline(14, 13, 36, 38, GOLD_DARK, 2)
+            c.ellipse(19, 19, 26, 26, GOLD_DARK)
+            c.ellipse(23, 23, 18, 18, (27, 43, 55, 255))
+            door_x = 25 + frame * 2
+            c.rect(door_x, 26, 12, 18, (42, 61, 73, 255))
+            c.rect(door_x + 2, 29, 3, 3, accent + (255,))
+            c.rect(door_x + 2, 36, 3, 3, accent + (255,))
+            c.rect(43, 16, 5, 5, TEAL if frame == 3 else RED)
+        elif slug == "twenty-faces":
+            for index in range(4):
+                x, y = 5 + (index % 2) * 29, 5 + (index // 2) * 28
+                c.rect(x, y, 23, 24, IVORY)
+                c.outline(x, y, 23, 24, GOLD_DARK)
+                c.rect(x + 5, y + 5, 13, 7, accent + (255,))
+                c.rect(x + 7, y + 13, 3, 3, INK)
+                c.rect(x + 14, y + 13, 3, 3, INK)
+                if index < frame:
+                    c.line(x + 3, y + 3, x + 20, y + 21, RED, 2)
+                    c.line(x + 20, y + 3, x + 3, y + 21, RED, 2)
+        elif slug == "bunker":
+            c.rect(12, 10, 40, 44, INK)
+            c.rect(16, 14, 32, 36, (54, 64, 61, 255))
+            c.outline(16, 14, 32, 36, GOLD_DARK, 2)
+            c.rect(23, 20, 18, 18, (25, 34, 35, 255))
+            c.rect(20, 17, 24, 4, (224, 76, 70, 255) if frame % 2 else second + (255,))
+            c.rect(24, 39, 16, 5, accent + (255,))
+            c.rect(18, 48, 28, 3, GOLD_DARK)
+        elif slug == "stop-jory":
+            c.rect(16, 7, 32, 48, (25, 34, 47, 255))
+            c.outline(16, 7, 32, 48, GOLD_DARK, 2)
+            spotlight = 8 + frame * 9
+            c.rect(32 - spotlight // 2, 11, spotlight, 35, (56, 189, 248, 100 + frame * 35))
+            c.rect(27, 20, 10, 14, (31, 40, 52, 255))
+            c.rect(24, 16, 16, 5, accent + (255,))
+            c.rect(28, 34, 8, 4, GOLD_DARK)
+            if frame >= 2:
+                c.rect(24, 40, 7, 3, GOLD)
+                c.rect(33, 40, 7, 3, GOLD)
+                c.rect(29, 39, 6, 5, GOLD_DARK)
+        elif slug == "werewolf":
+            c.rect(0, 0, 64, 64, (17, 19, 34, 255))
+            moon_x = 42 - frame * 7
+            c.ellipse(moon_x, 7 + frame * 5, 17, 17, (211, 205, 161, 255))
+            if frame < 3:
+                c.ellipse(moon_x + 6, 5 + frame * 5, 16, 16, (17, 19, 34, 255))
+            c.rect(0, 46, 64, 18, (23, 29, 39, 255))
+            for x, h in ((4, 16), (17, 22), (42, 19), (54, 25)):
+                c.rect(x, 46 - h, 5, h, (31, 40, 48, 255))
+            if frame == 3:
+                c.rect(11, 40, 3, 6, GOLD)
+                c.rect(24, 36, 3, 10, GOLD)
+        elif slug == "avalon":
+            c.rect(9, 8, 46, 48, INK)
+            c.rect(13, 12, 38, 40, (36, 51, 65, 255))
+            c.outline(13, 12, 38, 40, GOLD_DARK, 2)
+            c.rect(20, 18, 24, 22, (54, 83, 103, 255))
+            c.rect(25, 21, 14, 10, IVORY)
+            c.rect(27, 24, 3, 3, INK)
+            c.rect(34, 24, 3, 3, INK)
+            c.rect(29, 29, 8, 2, RED)
+            c.rect(17, 36, 30, 10, accent + (255,))
+            c.rect(28, 15, 8, 4, GOLD if frame == 3 else GOLD_DARK)
+            c.rect(21, 48, 22, 3, GOLD_DARK)
+        elif slug == "secret-hitler":
+            c.rect(14, 7, 36, 50, INK)
+            c.rect(18, 11, 28, 42, (40, 35, 39, 255))
+            c.outline(18, 11, 28, 42, GOLD_DARK, 2)
+            c.rect(23, 17, 18, 4, second + (255,))
+            c.rect(24, 26, 16, 15, (62, 55, 58, 255))
+            policy_width = (frame + 1) * 3
+            c.rect(32 - policy_width // 2, 29, policy_width, 9,
+                   accent + (255,) if frame >= 2 else (139, 55, 67, 255))
+            c.rect(27, 46, 10, 3, GOLD_DARK)
+        elif slug == "ok-bridge":
+            c.rect(6, 47, 52, 6, BORDER)
+            for index in range(6):
+                x = 8 + index * 8
+                c.rect(x, 34, 8, 13, GOLD_DARK)
+                c.rect(x + 1, 35, 6, 8, (48, 67, 78, 255))
+                if index < frame + 1:
+                    c.rect(x + 1, 35, 6, 8, accent + (255,) if frame < 2 else second + (255,))
+            c.rect(5, 17, 12, 5, accent + (255,))
+            c.rect(47, 17, 12, 5, second + (255,))
+            c.rect(30, 24, 4, 9, GOLD)
+        elif slug == "bartender":
+            c.rect(0, 50, 64, 14, (38, 25, 39, 255))
+            c.rect(16, 50, 32, 5, GOLD_DARK)
+            c.rect(20 + frame * 4, 34, 12, 16, INK)
+            c.rect(23 + frame * 4, 38, 6, 9, accent + (255,))
+            c.rect(8 + frame * 5, 27, 12, 9, IVORY)
+            c.rect(9 + frame * 5, 29, 10, 4, second + (255,))
+            c.rect(12 + frame * 5, 36, 4, 14, GOLD_DARK)
         sheet.blit(c, frame * 64, 0)
     return sheet
 
@@ -817,6 +1179,14 @@ SFX = {
     "games/bunker/bunker_alarm": [(440, .12, "square"), (330, .12, "square"), (440, .12, "square")],
     "games/werewolf/werewolf_night": [(196, .24, "triangle"), (147, .3, "triangle")],
     "games/bartender/tavern_glass": [(1047, .045, "square"), (1318, .075, "triangle")],
+    "games/the-chameleon/disguise_shift": [(440, .08, "triangle"), (554, .09, "triangle")],
+    "games/codenames/clue_found": [(587, .07, "square"), (784, .12, "triangle")],
+    "games/coop/mission_complete": [(392, .08, "triangle"), (523, .08, "triangle"), (659, .16, "triangle")],
+    "games/twenty-faces/candidate_eliminated": [(494, .08, "square"), (370, .12, "triangle")],
+    "games/stop-jory/arrest_confirm": [(330, .07, "square"), (440, .07, "square"), (659, .14, "triangle")],
+    "games/avalon/quest_result": [(440, .08, "triangle"), (587, .08, "triangle"), (740, .15, "triangle")],
+    "games/secret-hitler/policy_stamp": [(294, .055, "square"), (220, .09, "triangle")],
+    "games/ok-bridge/point_score": [(523, .06, "square"), (659, .06, "square"), (784, .11, "triangle")],
 }
 
 
@@ -882,38 +1252,30 @@ def main():
                  "dimensions": "512x288", "format": "PNG"}
             ]
         })
-        if slug in {"boom", "ticket-to-ride", "coup", "santorini", "impostor"}:
-            simple_assets = {
-                "boom": ("arcade", "bomb", "explosion"),
-                "ticket-to-ride": ("railway", "train", "train_moving"),
-                "coup": ("palace", "noble", "identity_reveal"),
-                "santorini": ("island", "deity", "building"),
-                "impostor": ("spaceship", "astronaut", "detection")
-            }
-            background_name, sprite_name, animation_name = simple_assets[slug]
-            background_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_background_{background_name}.png"
-            sprite_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_sprite_{sprite_name}.png"
-            animation_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_{animation_name}_spritesheet.png"
-            background = make_game_background(game)
-            sprite = make_game_sprite(game)
-            animation = make_game_animation(game)
-            background.save_png(background_path)
-            sprite.save_png(sprite_path)
-            animation.save_png(animation_path)
-            manifest["games"][-1]["assets"].extend([
-                {"name": background_path.name, "path": str(background_path.relative_to(ROOT)),
-                 "function": f"Game-specific {background_name} scene for {title}.",
-                 "dimensions": "1280x720", "format": "PNG"},
-                {"name": sprite_path.name, "path": str(sprite_path.relative_to(ROOT)),
-                 "function": f"Transparent {sprite_name} gameplay sprite for {title}.",
-                 "dimensions": "64x64", "format": "PNG"},
-                {"name": animation_path.name, "path": str(animation_path.relative_to(ROOT)),
-                 "function": f"Four-frame {animation_name.replace('_', ' ')} gameplay effect for {title}.",
-                 "dimensions": "256x64", "format": "PNG",
-                 "frame_size": "64x64", "frame_count": 4,
-                 "layout": "horizontal", "suggested_playback_fps": 6,
-                 "suggested_hold_final_ms": 1333, "suggested_duration_ms": 2000}
-            ])
+        background_name, sprite_name, animation_name = GAME_SPECIFIC_ASSETS[slug]
+        background_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_background_{background_name}.png"
+        sprite_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_sprite_{sprite_name}.png"
+        animation_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_{animation_name}_spritesheet.png"
+        background = make_game_background(game)
+        sprite = make_game_sprite(game)
+        animation = make_game_animation(game)
+        background.save_png(background_path)
+        sprite.save_png(sprite_path)
+        animation.save_png(animation_path)
+        manifest["games"][-1]["assets"].extend([
+            {"name": background_path.name, "path": str(background_path.relative_to(ROOT)),
+             "function": f"Game-specific {background_name} scene for {title}.",
+             "dimensions": "1280x720", "format": "PNG"},
+            {"name": sprite_path.name, "path": str(sprite_path.relative_to(ROOT)),
+             "function": f"Transparent {sprite_name} gameplay sprite for {title}.",
+             "dimensions": "64x64", "format": "PNG"},
+            {"name": animation_path.name, "path": str(animation_path.relative_to(ROOT)),
+             "function": f"Four-frame {animation_name.replace('_', ' ')} gameplay effect for {title}.",
+             "dimensions": "256x64", "format": "PNG",
+             "frame_size": "64x64", "frame_count": 4,
+             "layout": "horizontal", "suggested_playback_fps": 6,
+             "suggested_hold_final_ms": 1333, "suggested_duration_ms": 2000}
+        ])
 
     shared = [
         (COMMON / "ui" / "ui_kit.png", make_ui_kit(), "Pixel button states, panel, card frame, and status badge atlas."),
@@ -940,7 +1302,7 @@ def main():
         image.save_png(path)
         manifest["animations"].append({
             "name": path.name, "path": str(path.relative_to(ROOT)),
-            "function": purpose, "format": "PNG",
+            "function": purpose, "dimensions": "256x64", "format": "PNG",
             "frame_size": "64x64", "frame_count": 4,
             "layout": "horizontal", "suggested_playback_fps": 6,
             "suggested_hold_final_ms": 1333, "suggested_duration_ms": 2000

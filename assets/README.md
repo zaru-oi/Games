@@ -11,15 +11,15 @@ This is the first production tranche following the Stage 1 audit. The original a
 - `common/backgrounds/loading_background.png`: reusable dark pixel-art loading background, 320×180.
 - `common/animations/*_spritesheet.png`: five functional horizontal spritesheets (timer warning, secret reveal, phase transition, victory, defeat), each four 64×64 frames. Suggested playback is 6 fps and a 1.33-second hold on the final frame for a 2-second total cue.
 - `audio/common/*.wav`: 13 original UI/gameplay cues.
-- `audio/games/<game-id>/*.wav`: nine original game-specific cues.
+- `audio/games/<game-id>/*.wav`: 17 original game-specific cues, one per game.
 - `audio/music/*.wav`: eight optional original category loops, including victory and defeat.
 - `asset_manifest.json`: names, paths, dimensions, functions, palette, and audio/animation metadata.
 
-All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit. No external media or copyrighted game audio is used. Current generated payload is approximately 1.7 MB.
+All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit. No external media or copyrighted game audio is used. Current generated payload is approximately 1.9 MB.
 
-## Stage 4 progress — Simple games
+## Stage 4 progress — Game-specific sets
 
-The first game-specific batch adds one 1280×720 phase/background scene, one transparent 64×64 sprite, and one 4-frame (256×64) functional effect sheet to each of the five Simple games:
+Every game now has one 1280×720 background scene, one transparent 64×64 primary sprite, and one 4-frame (256×64) functional effect sheet. The first Simple-game batch is:
 
 | Game | Background | Sprite | Animation |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The first game-specific batch adds one 1280×720 phase/background scene, one tra
 | Santorini | `games/santorini/santorini_background_island.png` | `games/santorini/santorini_sprite_deity.png` | `games/santorini/santorini_building_spritesheet.png` |
 | Impostor | `games/impostor/impostor_background_spaceship.png` | `games/impostor/impostor_sprite_astronaut.png` | `games/impostor/impostor_detection_spritesheet.png` |
 
-Game-specific spritesheets use four horizontal 64×64 frames at a suggested 6 fps; hold the final frame as needed for a 2-second event cue. The Medium and Complex game-specific batches remain unproduced.
+The Medium and Complex sets are also generated: The Chameleon, Codenames, Decrypto, Coop, Twenty Faces, Bunker, Stop Jory, Werewolf, Avalon, Secret Hitler, OK Bridge, and Bartender. Their exact filenames, functions, dimensions, and per-game sound cues are listed in `asset_manifest.json`. Game-specific spritesheets use four horizontal 64×64 frames at a suggested 6 fps; hold the final frame as needed for a 2-second event cue.
 
 ## Regeneration
 
@@ -45,4 +45,4 @@ The project checkout contains no Android app code, so these files are not wired 
 
 Treat WAVs as masters. Before routing them to an existing audio engine, inspect that engine's supported formats and event mapping to avoid duplicate playback. Keep music opt-in and do not play both the engine's existing cue and the corresponding asset for the same event.
 
-This starter pack does not yet include game-specific phase backgrounds, standalone character/prop sprites, gameplay card sets, detailed game-board illustrations, or video. Those need the actual screens and event/state model so production stays tied to gameplay rather than inventing UI.
+This pack does not yet include additional character/prop variants, gameplay card sets, detailed game-board illustrations, or video. Those need the actual screens and event/state model so production stays tied to gameplay rather than inventing UI.
