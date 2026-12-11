@@ -1065,7 +1065,51 @@ def make_animation_sheet(kind):
     sheet = PixelCanvas(256, 64)
     for frame in range(4):
         c = PixelCanvas(64, 64)
-        if kind == "timer_warning":
+        if kind == "splash_screen":
+            c.rect(0, 0, 64, 64, (11, 13, 18, 255))
+            c.ellipse(17 - frame, 17 - frame, 30 + frame * 2, 30 + frame * 2,
+                      (142, 111, 50, 90 + frame * 35))
+            inner = 18 + frame
+            c.ellipse((64 - inner) // 2, (64 - inner) // 2, inner, inner, (11, 13, 18, 255))
+            c.rect(28, 19, 8, 26, GOLD_DARK)
+            c.rect(19, 28, 26, 8, GOLD_DARK)
+            c.rect(29, 21, 6, 22, GOLD)
+            c.rect(21, 29, 22, 6, GOLD)
+            for x, y in ((9, 10), (49, 12), (11, 47), (47, 45)):
+                c.rect(x + (frame % 2), y, 3, 3, IVORY if frame % 2 else TEAL)
+        elif kind == "game_selection":
+            for index in range(4):
+                x = 4 + index * 15
+                c.rect(x, 12, 12, 40, INK)
+                c.rect(x + 2, 14, 8, 36, PANEL)
+                c.outline(x + 2, 14, 8, 36,
+                          GOLD if index == frame else BORDER,
+                          2 if index == frame else 1)
+                c.rect(x + 4, 20, 4, 8, TEAL if index == frame else BORDER)
+                c.rect(x + 4, 33, 4, 2, SILVER)
+                c.rect(x + 4, 38, 4, 2, SILVER)
+            c.rect(4 + frame * 15, 8, 12, 3, GOLD)
+        elif kind == "game_introduction":
+            c.rect(7, 7, 50, 50, INK)
+            c.rect(11, 11, 42, 42, PANEL)
+            c.outline(11, 11, 42, 42, GOLD_DARK, 2)
+            panel_width = max(3, 18 - frame * 5)
+            c.rect(14, 15, panel_width, 34, (20, 29, 42, 255))
+            c.rect(50 - panel_width, 15, panel_width, 34, (20, 29, 42, 255))
+            c.ellipse(24, 21, 16, 16, GOLD if frame == 3 else TEAL)
+            c.rect(27, 40, 10, 3, SILVER)
+            if frame < 3:
+                c.rect(29, 25, 6, 8, INK)
+        elif kind == "voting":
+            c.rect(8, 8, 48, 48, INK)
+            c.rect(12, 12, 40, 40, PANEL)
+            c.outline(12, 12, 40, 40, GOLD_DARK, 2)
+            c.rect(17, 18, 30, 4, BORDER)
+            c.rect(17, 27, 30, 4, BORDER)
+            for index in range(frame + 1):
+                c.rect(18 + index * 7, 38, 5, 7, TEAL if index % 2 == 0 else SKY)
+            c.rect(18, 48, 8 + frame * 7, 2, GOLD)
+        elif kind == "timer_warning":
             size = 22 + frame * 3
             inset = (64 - size) // 2
             ring_color = (245, 158, 11, 150 + frame * 35) if frame < 2 else (225, 29, 72, 220)
@@ -1290,6 +1334,10 @@ def main():
         })
 
     animation_specs = {
+        "splash_screen": "Short pixel crest flourish for the app splash screen.",
+        "game_selection": "Move the highlight across game cards without auto-selecting a game.",
+        "game_introduction": "Reveal the selected game's visual card before its existing intro screen.",
+        "voting": "Show vote tokens accumulating as players confirm their votes.",
         "timer_warning": "Pulse the countdown frame when time is low.",
         "secret_reveal": "Reveal hidden information as a short four-frame card transition.",
         "phase_transition": "Transition between game phases with a compact night/day-style wipe.",

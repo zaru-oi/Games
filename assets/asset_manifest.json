@@ -857,6 +857,58 @@
   ],
   "animations": [
     {
+      "name": "splash_screen_spritesheet.png",
+      "path": "common/animations/splash_screen_spritesheet.png",
+      "function": "Short pixel crest flourish for the app splash screen.",
+      "dimensions": "256x64",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "game_selection_spritesheet.png",
+      "path": "common/animations/game_selection_spritesheet.png",
+      "function": "Move the highlight across game cards without auto-selecting a game.",
+      "dimensions": "256x64",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "game_introduction_spritesheet.png",
+      "path": "common/animations/game_introduction_spritesheet.png",
+      "function": "Reveal the selected game's visual card before its existing intro screen.",
+      "dimensions": "256x64",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
+      "name": "voting_spritesheet.png",
+      "path": "common/animations/voting_spritesheet.png",
+      "function": "Show vote tokens accumulating as players confirm their votes.",
+      "dimensions": "256x64",
+      "format": "PNG",
+      "frame_size": "64x64",
+      "frame_count": 4,
+      "layout": "horizontal",
+      "suggested_playback_fps": 6,
+      "suggested_hold_final_ms": 1333,
+      "suggested_duration_ms": 2000
+    },
+    {
       "name": "timer_warning_spritesheet.png",
       "path": "common/animations/timer_warning_spritesheet.png",
       "function": "Pulse the countdown frame when time is low.",

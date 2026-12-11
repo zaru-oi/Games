@@ -9,7 +9,7 @@ This is the first production tranche following the Stage 1 audit. The original a
 - `common/ui/ui_kit.png`: pixel button states, panel, card frame, and status badge atlas, 384×192.
 - `common/icons/timer.png`: countdown timer icon, 64×64.
 - `common/backgrounds/loading_background.png`: reusable dark pixel-art loading background, 320×180.
-- `common/animations/*_spritesheet.png`: five functional horizontal spritesheets (timer warning, secret reveal, phase transition, victory, defeat), each four 64×64 frames. Suggested playback is 6 fps and a 1.33-second hold on the final frame for a 2-second total cue.
+- `common/animations/*_spritesheet.png`: nine functional horizontal spritesheets (splash, selection, game intro, voting, timer warning, secret reveal, phase transition, victory, defeat), each four 64×64 frames. Suggested playback is 6 fps and a 1.33-second hold on the final frame for a 2-second total cue.
 - `audio/common/*.wav`: 13 original UI/gameplay cues.
 - `audio/games/<game-id>/*.wav`: 17 original game-specific cues, one per game.
 - `audio/music/*.wav`: eight optional original category loops, including victory and defeat.
@@ -29,7 +29,7 @@ Every game now has one 1280×720 background scene, one transparent 64×64 primar
 | Santorini | `games/santorini/santorini_background_island.png` | `games/santorini/santorini_sprite_deity.png` | `games/santorini/santorini_building_spritesheet.png` |
 | Impostor | `games/impostor/impostor_background_spaceship.png` | `games/impostor/impostor_sprite_astronaut.png` | `games/impostor/impostor_detection_spritesheet.png` |
 
-The Medium and Complex sets are also generated: The Chameleon, Codenames, Decrypto, Coop, Twenty Faces, Bunker, Stop Jory, Werewolf, Avalon, Secret Hitler, OK Bridge, and Bartender. Their exact filenames, functions, dimensions, and per-game sound cues are listed in `asset_manifest.json`. Game-specific spritesheets use four horizontal 64×64 frames at a suggested 6 fps; hold the final frame as needed for a 2-second event cue.
+The Medium and Complex sets are also generated: The Chameleon, Codenames, Decrypto, Coop, Twenty Faces, Bunker, Stop Jory, Werewolf, Avalon, Secret Hitler, OK Bridge, and Bartender. Their exact filenames, functions, dimensions, and per-game sound cues are listed in `asset_manifest.json`. Game-specific spritesheets use four horizontal 64×64 frames at a suggested 6 fps; hold the final frame as needed for a 2-second event cue. Shared animation sheets cover the nine app-level beats listed above; no standalone video is needed.
 
 ## Regeneration
 
