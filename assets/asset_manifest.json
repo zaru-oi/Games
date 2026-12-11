@@ -33,6 +33,33 @@
           "function": "Title-free landscape cover for BOOM; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "boom_background_arcade.png",
+          "path": "games/boom/boom_background_arcade.png",
+          "function": "Game-specific arcade scene for BOOM.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "boom_sprite_bomb.png",
+          "path": "games/boom/boom_sprite_bomb.png",
+          "function": "Transparent bomb gameplay sprite for BOOM.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "boom_explosion_spritesheet.png",
+          "path": "games/boom/boom_explosion_spritesheet.png",
+          "function": "Four-frame explosion gameplay effect for BOOM.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -54,6 +81,33 @@
           "function": "Title-free landscape cover for TICKET TO RIDE; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "ticket_to_ride_background_railway.png",
+          "path": "games/ticket-to-ride/ticket_to_ride_background_railway.png",
+          "function": "Game-specific railway scene for TICKET TO RIDE.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "ticket_to_ride_sprite_train.png",
+          "path": "games/ticket-to-ride/ticket_to_ride_sprite_train.png",
+          "function": "Transparent train gameplay sprite for TICKET TO RIDE.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "ticket_to_ride_train_moving_spritesheet.png",
+          "path": "games/ticket-to-ride/ticket_to_ride_train_moving_spritesheet.png",
+          "function": "Four-frame train moving gameplay effect for TICKET TO RIDE.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -75,6 +129,33 @@
           "function": "Title-free landscape cover for COUP; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "coup_background_palace.png",
+          "path": "games/coup/coup_background_palace.png",
+          "function": "Game-specific palace scene for COUP.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "coup_sprite_noble.png",
+          "path": "games/coup/coup_sprite_noble.png",
+          "function": "Transparent noble gameplay sprite for COUP.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "coup_identity_reveal_spritesheet.png",
+          "path": "games/coup/coup_identity_reveal_spritesheet.png",
+          "function": "Four-frame identity reveal gameplay effect for COUP.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -96,6 +177,33 @@
           "function": "Title-free landscape cover for SANTORINI; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "santorini_background_island.png",
+          "path": "games/santorini/santorini_background_island.png",
+          "function": "Game-specific island scene for SANTORINI.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "santorini_sprite_deity.png",
+          "path": "games/santorini/santorini_sprite_deity.png",
+          "function": "Transparent deity gameplay sprite for SANTORINI.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "santorini_building_spritesheet.png",
+          "path": "games/santorini/santorini_building_spritesheet.png",
+          "function": "Four-frame building gameplay effect for SANTORINI.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },
@@ -117,6 +225,33 @@
           "function": "Title-free landscape cover for IMPOSTOR; reserve left-side negative space for app-rendered title.",
           "dimensions": "512x288",
           "format": "PNG"
+        },
+        {
+          "name": "impostor_background_spaceship.png",
+          "path": "games/impostor/impostor_background_spaceship.png",
+          "function": "Game-specific spaceship scene for IMPOSTOR.",
+          "dimensions": "1280x720",
+          "format": "PNG"
+        },
+        {
+          "name": "impostor_sprite_astronaut.png",
+          "path": "games/impostor/impostor_sprite_astronaut.png",
+          "function": "Transparent astronaut gameplay sprite for IMPOSTOR.",
+          "dimensions": "64x64",
+          "format": "PNG"
+        },
+        {
+          "name": "impostor_detection_spritesheet.png",
+          "path": "games/impostor/impostor_detection_spritesheet.png",
+          "function": "Four-frame detection gameplay effect for IMPOSTOR.",
+          "dimensions": "256x64",
+          "format": "PNG",
+          "frame_size": "64x64",
+          "frame_count": 4,
+          "layout": "horizontal",
+          "suggested_playback_fps": 6,
+          "suggested_hold_final_ms": 1333,
+          "suggested_duration_ms": 2000
         }
       ]
     },

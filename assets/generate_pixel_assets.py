@@ -450,6 +450,196 @@ def make_cover(game, icon):
     return c.resize_nearest(4)
 
 
+def make_game_background(game):
+    slug, _, _, base_bg, accent, second, symbol = game
+    c = PixelCanvas(128, 72)
+    dark = tuple(base_bg) + (255,)
+    mid = tuple(min(255, v + 10) for v in base_bg) + (255,)
+    for y in range(72):
+        c.rect(0, y, 128, 1, dark if y < 40 else mid)
+
+    if slug == "boom":
+        for x in range(8, 128, 16):
+            c.rect(x, 0, 1, 58, (30, 43, 62, 255))
+        for y in range(8, 58, 12):
+            c.rect(0, y, 128, 1, (30, 43, 62, 255))
+        c.rect(0, 56, 128, 16, (15, 20, 33, 255))
+        c.rect(22, 52, 84, 5, GOLD_DARK)
+        c.rect(30, 47, 68, 5, accent + (255,))
+        for x, y in ((12, 17), (41, 12), (104, 24), (87, 8), (17, 40)):
+            c.rect(x, y, 2, 2, GOLD)
+            c.rect(x - 2, y + 1, 6, 1, second + (255,))
+    elif slug == "ticket-to-ride":
+        c.rect(0, 44, 128, 28, (23, 36, 44, 255))
+        for x, h in ((4, 17), (16, 24), (30, 14), (44, 22), (57, 16)):
+            c.rect(x, 44 - h, 8, h, BORDER)
+            c.rect(x + 2, 49 - h, 4, 3, second + (255,))
+        c.rect(0, 49, 128, 2, GOLD_DARK)
+        c.rect(0, 59, 128, 2, GOLD_DARK)
+        for x in range(2, 128, 12):
+            c.rect(x, 49, 3, 12, (112, 82, 57, 255))
+        c.rect(0, 64, 128, 8, (16, 24, 31, 255))
+    elif slug == "coup":
+        c.rect(0, 55, 128, 17, (24, 15, 23, 255))
+        for x, h in ((9, 47), (32, 39), (56, 49), (82, 42), (108, 48)):
+            c.rect(x, 55 - h, 8, h, (35, 29, 38, 255))
+            c.rect(x - 3, 6 + (x % 9), 14, 4, second + (255,))
+            c.rect(x - 1, 54, 11, 3, GOLD_DARK)
+        c.rect(0, 56, 128, 2, GOLD_DARK)
+        for x in (20, 70, 98):
+            c.rect(x, 19, 3, 8, AMBER)
+            c.rect(x - 2, 17, 7, 3, GOLD_DARK)
+    elif slug == "santorini":
+        c.rect(0, 43, 128, 29, (24, 100, 139, 255))
+        c.rect(0, 47, 128, 2, (49, 145, 183, 255))
+        c.rect(0, 59, 128, 2, (40, 125, 165, 255))
+        c.rect(0, 38, 60, 7, (64, 128, 105, 255))
+        for x, y, w, h in ((9, 27, 16, 15), (30, 20, 17, 22), (49, 30, 12, 12)):
+            c.rect(x, y, w, h, IVORY)
+            c.rect(x + 3, y - 4, w - 6, 5, accent + (255,))
+            c.rect(x + 5, y + 6, 4, h - 6, (35, 76, 96, 255))
+        c.rect(80, 36, 36, 9, (74, 128, 107, 255))
+        c.rect(91, 28, 16, 9, IVORY)
+        c.rect(95, 24, 8, 5, accent + (255,))
+    elif slug == "impostor":
+        for x, y in ((8, 11), (23, 28), (43, 9), (67, 19), (94, 8), (113, 30)):
+            c.rect(x, y, 2, 2, second + (255,))
+        c.rect(0, 48, 128, 24, (12, 20, 33, 255))
+        c.rect(5, 14, 45, 37, (20, 39, 55, 255))
+        c.outline(5, 14, 45, 37, accent + (255,), 2)
+        c.rect(10, 20, 35, 2, BORDER)
+        c.rect(10, 27, 23, 3, TEAL)
+        c.rect(10, 35, 29, 2, BORDER)
+        c.rect(67, 8, 54, 47, (19, 33, 50, 255))
+        c.outline(67, 8, 54, 47, BORDER, 3)
+        c.rect(77, 18, 34, 30, (12, 23, 39, 255))
+        c.rect(83, 25, 22, 2, accent + (255,))
+        c.rect(83, 33, 12, 2, second + (255,))
+        c.rect(83, 41, 20, 2, GOLD_DARK)
+    return c.resize_nearest(10)
+
+
+def make_game_sprite(game):
+    slug, _, _, _, accent, second, symbol = game
+    c = PixelCanvas(64, 64)
+    if slug == "boom":
+        draw_symbol(c, "bomb", accent + (255,), second + (255,), IVORY)
+    elif slug == "ticket-to-ride":
+        draw_symbol(c, "train", accent + (255,), second + (255,), IVORY)
+        c.rect(16, 53, 38, 3, GOLD_DARK)
+    elif slug == "coup":
+        c.rect(17, 18, 30, 39, INK)
+        c.rect(20, 20, 24, 34, (114, 35, 48, 255))
+        c.rect(24, 12, 16, 20, (224, 175, 128, 255))
+        c.rect(22, 9, 20, 8, GOLD_DARK)
+        c.rect(24, 6, 4, 8, GOLD)
+        c.rect(31, 3, 4, 11, GOLD)
+        c.rect(38, 6, 4, 8, GOLD)
+        c.rect(27, 20, 3, 3, INK)
+        c.rect(36, 20, 3, 3, INK)
+        c.rect(29, 27, 8, 2, RED)
+        c.rect(25, 35, 14, 12, (69, 29, 42, 255))
+        c.rect(11, 56, 42, 3, GOLD_DARK)
+    elif slug == "santorini":
+        c.ellipse(23, 4, 18, 18, GOLD)
+        c.rect(19, 19, 26, 34, INK)
+        c.rect(23, 20, 18, 29, IVORY)
+        c.rect(18, 24, 8, 4, accent + (255,))
+        c.rect(38, 24, 8, 4, accent + (255,))
+        c.rect(26, 24, 3, 3, INK)
+        c.rect(35, 24, 3, 3, INK)
+        c.rect(28, 31, 8, 3, GOLD_DARK)
+        c.rect(20, 37, 24, 7, (58, 123, 146, 255))
+        c.rect(25, 46, 14, 10, IVORY)
+        c.rect(17, 55, 30, 4, GOLD_DARK)
+        for x in (22, 40):
+            c.rect(x, 15, 3, 5, TEAL)
+    elif slug == "impostor":
+        draw_symbol(c, "astronaut", accent + (255,), second + (255,), IVORY)
+    return c
+
+
+def make_game_animation(game):
+    slug, _, _, _, accent, second, _ = game
+    sheet = PixelCanvas(256, 64)
+    for frame in range(4):
+        c = PixelCanvas(64, 64)
+        if slug == "boom":
+            size = 8 + frame * 8
+            x = (64 - size) // 2
+            c.ellipse(x, x, size, size, (241, 68, 44, 255))
+            inner = max(4, size - 8)
+            c.ellipse((64 - inner) // 2, (64 - inner) // 2, inner, inner, GOLD)
+            core = max(2, inner // 2)
+            c.rect(32 - core // 2, 32 - core // 2, core, core, IVORY)
+            for sx, sy in ((9, 11), (47, 9), (11, 46), (48, 43)):
+                offset = frame * 2
+                c.rect(sx - offset // 2, sy - offset // 2, 3, 3, second + (255,))
+        elif slug == "ticket-to-ride":
+            c.rect(0, 50, 64, 4, GOLD_DARK)
+            c.rect(0, 59, 64, 4, GOLD_DARK)
+            for x in range(2, 64, 10):
+                c.rect(x, 50, 3, 13, (112, 82, 57, 255))
+            x = 4 + frame * 5
+            c.rect(x, 28, 34, 20, INK)
+            c.rect(x + 5, 19, 19, 14, accent + (255,))
+            c.rect(x + 8, 22, 7, 6, IVORY)
+            c.rect(x + 17, 22, 4, 6, IVORY)
+            c.rect(x + 23, 32, 12, 13, second + (255,))
+            c.ellipse(x + 4, 43, 10, 10, INK)
+            c.ellipse(x + 26, 43, 10, 10, INK)
+            c.rect(x + 10, 11 - frame, 5, 5, (120, 139, 151, 180))
+        elif slug == "coup":
+            c.rect(17, 6, 30, 52, INK)
+            c.rect(20, 9, 24, 46, (62, 28, 38, 255))
+            c.outline(20, 9, 24, 46, GOLD_DARK, 2)
+            if frame < 2:
+                c.rect(23 + frame * 4, 13, 18 - frame * 8, 38, (125, 44, 58, 255))
+                c.rect(26, 25, 12, 12, BORDER)
+                c.rect(28, 28, 8, 6, (12, 18, 25, 255))
+            else:
+                c.rect(24, 15, 16, 18, (224, 175, 128, 255))
+                c.rect(22, 11, 20, 8, GOLD_DARK)
+                c.rect(25, 8, 4, 7, GOLD)
+                c.rect(31, 5, 4, 10, GOLD)
+                c.rect(37, 8, 4, 7, GOLD)
+                c.rect(27, 22, 3, 3, INK)
+                c.rect(35, 22, 3, 3, INK)
+                c.rect(29, 28, 8, 2, RED)
+            c.rect(25, 43, 14, 4, second + (255,))
+        elif slug == "santorini":
+            c.rect(20, 48, 24, 9, (54, 116, 100, 255))
+            c.rect(23, 40, 18, 8, IVORY)
+            if frame >= 1:
+                c.rect(25, 32, 14, 8, IVORY)
+                c.rect(28, 28, 8, 4, accent + (255,))
+            if frame >= 2:
+                c.rect(27, 21, 10, 11, IVORY)
+                c.rect(29, 18, 6, 4, accent + (255,))
+            if frame >= 3:
+                c.rect(18, 52, 28, 5, GOLD_DARK)
+                c.rect(13, 49, 6, 8, TEAL)
+                c.rect(45, 49, 6, 8, TEAL)
+        elif slug == "impostor":
+            c.ellipse(19, 8, 26, 26, INK)
+            c.ellipse(22, 11, 20, 20, IVORY)
+            c.rect(26, 17, 14, 9, (27, 54, 78, 255))
+            c.rect(17, 35, 30, 19, INK)
+            c.rect(21, 36, 22, 14, IVORY)
+            c.rect(26, 40, 12, 6, accent + (255,))
+            c.rect(13, 40, 7, 10, accent + (255,))
+            c.rect(44, 40, 7, 10, accent + (255,))
+            scan_y = 13 + frame * 11
+            c.rect(12, scan_y, 40, 2, RED)
+            if frame == 3:
+                c.rect(17, 4, 30, 3, RED)
+                c.rect(17, 57, 30, 3, RED)
+                c.rect(15, 5, 3, 5, RED)
+                c.rect(46, 5, 3, 5, RED)
+        sheet.blit(c, frame * 64, 0)
+    return sheet
+
+
 def make_ui_kit():
     c = PixelCanvas(192, 96, SLATE)
     # Three button states, a panel sample, a card frame, and a status badge.
@@ -692,6 +882,38 @@ def main():
                  "dimensions": "512x288", "format": "PNG"}
             ]
         })
+        if slug in {"boom", "ticket-to-ride", "coup", "santorini", "impostor"}:
+            simple_assets = {
+                "boom": ("arcade", "bomb", "explosion"),
+                "ticket-to-ride": ("railway", "train", "train_moving"),
+                "coup": ("palace", "noble", "identity_reveal"),
+                "santorini": ("island", "deity", "building"),
+                "impostor": ("spaceship", "astronaut", "detection")
+            }
+            background_name, sprite_name, animation_name = simple_assets[slug]
+            background_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_background_{background_name}.png"
+            sprite_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_sprite_{sprite_name}.png"
+            animation_path = GAMES_DIR / slug / f"{slug.replace('-', '_')}_{animation_name}_spritesheet.png"
+            background = make_game_background(game)
+            sprite = make_game_sprite(game)
+            animation = make_game_animation(game)
+            background.save_png(background_path)
+            sprite.save_png(sprite_path)
+            animation.save_png(animation_path)
+            manifest["games"][-1]["assets"].extend([
+                {"name": background_path.name, "path": str(background_path.relative_to(ROOT)),
+                 "function": f"Game-specific {background_name} scene for {title}.",
+                 "dimensions": "1280x720", "format": "PNG"},
+                {"name": sprite_path.name, "path": str(sprite_path.relative_to(ROOT)),
+                 "function": f"Transparent {sprite_name} gameplay sprite for {title}.",
+                 "dimensions": "64x64", "format": "PNG"},
+                {"name": animation_path.name, "path": str(animation_path.relative_to(ROOT)),
+                 "function": f"Four-frame {animation_name.replace('_', ' ')} gameplay effect for {title}.",
+                 "dimensions": "256x64", "format": "PNG",
+                 "frame_size": "64x64", "frame_count": 4,
+                 "layout": "horizontal", "suggested_playback_fps": 6,
+                 "suggested_hold_final_ms": 1333, "suggested_duration_ms": 2000}
+            ])
 
     shared = [
         (COMMON / "ui" / "ui_kit.png", make_ui_kit(), "Pixel button states, panel, card frame, and status badge atlas."),

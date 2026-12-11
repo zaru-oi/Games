@@ -15,7 +15,21 @@ This is the first production tranche following the Stage 1 audit. The original a
 - `audio/music/*.wav`: eight optional original category loops, including victory and defeat.
 - `asset_manifest.json`: names, paths, dimensions, functions, palette, and audio/animation metadata.
 
-All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit. No external media or copyrighted game audio is used. Current generated payload is approximately 1.6 MB.
+All artwork is crisp raster pixel art with nearest-neighbor scaling and no baked-in game-title text. Audio is locally synthesized, mono PCM WAV at 22050 Hz / 16-bit. No external media or copyrighted game audio is used. Current generated payload is approximately 1.7 MB.
+
+## Stage 4 progress — Simple games
+
+The first game-specific batch adds one 1280×720 phase/background scene, one transparent 64×64 sprite, and one 4-frame (256×64) functional effect sheet to each of the five Simple games:
+
+| Game | Background | Sprite | Animation |
+|---|---|---|---|
+| BOOM | `games/boom/boom_background_arcade.png` | `games/boom/boom_sprite_bomb.png` | `games/boom/boom_explosion_spritesheet.png` |
+| Ticket to Ride | `games/ticket-to-ride/ticket_to_ride_background_railway.png` | `games/ticket-to-ride/ticket_to_ride_sprite_train.png` | `games/ticket-to-ride/ticket_to_ride_train_moving_spritesheet.png` |
+| Coup | `games/coup/coup_background_palace.png` | `games/coup/coup_sprite_noble.png` | `games/coup/coup_identity_reveal_spritesheet.png` |
+| Santorini | `games/santorini/santorini_background_island.png` | `games/santorini/santorini_sprite_deity.png` | `games/santorini/santorini_building_spritesheet.png` |
+| Impostor | `games/impostor/impostor_background_spaceship.png` | `games/impostor/impostor_sprite_astronaut.png` | `games/impostor/impostor_detection_spritesheet.png` |
+
+Game-specific spritesheets use four horizontal 64×64 frames at a suggested 6 fps; hold the final frame as needed for a 2-second event cue. The Medium and Complex game-specific batches remain unproduced.
 
 ## Regeneration
 
